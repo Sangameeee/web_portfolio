@@ -1,0 +1,92 @@
+{% from "_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ profile.name }} · {{ profile.role }}{% endblock %}</title>
+  <meta name="description" content="{{ profile.name }}, {{ profile.role }}. Research in speech recognition, efficient ML and computer architecture.">
+  <meta property="og:title" content="{{ profile.name }} · {{ profile.role }}">
+  <meta property="og:description" content="{{ profile.summary }}">
+  <meta property="og:type" content="profile">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f9f7f2',
+            ivory: '#fdfcf9',
+            ink: '#1a1a1a',
+            muted: '#5f5f5f',
+            subtle: '#8c8c8c',
+            border: '#e8e5df',
+            accent: '#2c2c2c',
+            sage: '#3f6b5a',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body class="bg-cream text-ink antialiased">
+  <div id="progress" class="fixed top-0 left-0 h-[2px] bg-sage z-[60] w-0" aria-hidden="true"></div>
+
+  {% set nav = [('about', 'About'), ('education', 'Education'), ('publications', 'Research'), ('experience', 'Experience'), ('projects', 'Projects'), ('skills', 'Skills'), ('contact', 'Contact')] %}
+  {% set home = url_for('home') if request.endpoint != 'home' else '' %}
+
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur border-b border-transparent transition-[border-color,box-shadow] duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+      <a href="{{ home }}#top" class="font-serif text-lg font-semibold tracking-wide hover:opacity-70 transition-opacity">{{ profile.name }}</a>
+
+      <div class="hidden lg:flex items-center gap-7">
+        {% for id, label in nav %}
+        <a href="{{ home }}#{{ id }}" class="nav-link text-[13px] text-muted hover:text-ink transition-colors" data-section="{{ id }}">{{ label }}</a>
+        {% endfor %}
+        <span class="flex items-center gap-1.5"><a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener" class="btn btn-solid text-[12px] px-4 py-1.5">View CV {{ icon('external', 'w-3.5 h-3.5') }}</a><a href="{{ url_for('static', filename=profile.cv) }}" download class="btn btn-outline p-1.5" aria-label="Download CV (PDF)" title="Download PDF">{{ icon('download', 'w-3.5 h-3.5') }}</a></span>
+      </div>
+
+      <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="hamburger-line block w-6 h-[1.5px] bg-ink"></span>
+        <span class="hamburger-line block w-6 h-[1.5px] bg-ink"></span>
+        <span class="hamburger-line block w-6 h-[1.5px] bg-ink"></span>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu lg:hidden bg-cream border-t border-border">
+      <div class="px-6 py-5 flex flex-col gap-4">
+        {% for id, label in nav %}
+        <a href="{{ home }}#{{ id }}" class="mobile-link text-[15px] text-muted hover:text-ink">{{ label }}</a>
+        {% endfor %}
+        <span class="flex items-center gap-2 mt-2"><a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener" class="btn btn-solid text-sm px-4 py-2">View CV {{ icon('external', 'w-3.5 h-3.5') }}</a><a href="{{ url_for('static', filename=profile.cv) }}" download class="btn btn-outline text-sm px-4 py-2">{{ icon('download', 'w-3.5 h-3.5') }} Download</a></span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-border mt-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-5 text-sm text-subtle">
+      <p>&copy; {{ current_year }} {{ profile.name }} · Updated {{ profile.last_updated }}</p>
+      <div class="flex items-center gap-5">
+        <a href="mailto:{{ profile.email }}" aria-label="Email" class="hover:text-ink transition-colors">{{ icon('email', 'w-4 h-4') }}</a>
+        {% for key, link in profile.links.items() %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.label }}" class="hover:text-ink transition-colors opacity-80 hover:opacity-100">{{ icon(key, 'w-4 h-4') }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</body>
+</html>

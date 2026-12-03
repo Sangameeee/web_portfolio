@@ -5,7 +5,9 @@ from wtforms.validators import DataRequired, Email
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 import os
+from datetime import date
 from dotenv import load_dotenv
+import content
 
 
 class ContactForm(FlaskForm):
@@ -44,9 +46,24 @@ ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD', 'admin')
 ADMIN_PASSWORD_HASH = bcrypt.generate_password_hash(ADMIN_PASSWORD).decode('utf-8')
 
 
+@app.context_processor
+def inject_profile():
+    # Shared by every page: one place for name, email and links.
+    return {"profile": content.PROFILE, "current_year": date.today().year}
+
+
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template(
+        'index.html',
+        publications=content.PUBLICATIONS,
+        experience=content.EXPERIENCE,
+        featured_projects=content.FEATURED_PROJECTS,
+        other_projects=content.OTHER_PROJECTS,
+        education=content.EDUCATION,
+        certifications=content.CERTIFICATIONS,
+        skills=content.SKILLS,
+    )
 
 @app.route('/contactme', methods=['GET', 'POST'])
 def contact_page():
@@ -59,7 +76,8 @@ def contact_page():
         new_message = Message(name=name, email=email, message=message)
         db.session.add(new_message)
         db.session.commit()
-        return redirect(url_for('home'))
+        flash("Thanks for your message. I'll get back to you soon.", 'success')
+        return redirect(url_for('contact_page'))
     return render_template('contact.html', form=contact_form)
 
 @app.route('/login', methods=['GET', 'POST'])

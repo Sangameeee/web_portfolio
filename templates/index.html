@@ -1,1102 +1,315 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <meta name="description" content="Portfolio of Sangam Parajuli — Nepal Engineering Association Licensed Computer Engineer and AI Researcher.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#f9f7f2',
-            ivory: '#fdfcf9',
-            ink: '#1a1a1a',
-            muted: '#6b6b6b',
-            subtle: '#999999',
-            border: '#e8e5df',
-            accent: '#2c2c2c',
-          },
-          fontFamily: {
-            serif: ['Playfair Display', 'Georgia', 'Times New Roman', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
-  <style>
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 5rem;
-    }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: #1a1a1a;
-      background-color: #f9f7f2;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    h1, h2, h3, h4, h5 {
-      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    }
+{% extends "base.html" %}
+{% from "_icons.html" import icon, link_icon %}
 
-    /* ── Nav link underline animation ── */
-    .nav-link {
-      position: relative;
-      padding-bottom: 2px;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 50%;
-      width: 0;
-      height: 1px;
-      background-color: #1a1a1a;
-      transition: width 0.35s ease, left 0.35s ease;
-    }
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
-      left: 0;
-    }
-    .nav-link.active {
-      color: #1a1a1a;
-      font-weight: 500;
-    }
+{% block content %}
 
-    /* ── Project card lift ── */
-    .project-card {
-      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), box-shadow 0.35s ease;
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.07);
-    }
-
-    /* ── Skill tag hover ── */
-    .skill-tag {
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-    .skill-tag:hover {
-      background-color: #1a1a1a;
-      color: #ffffff;
-      border-color: #1a1a1a;
-    }
-
-    /* ── Cert card hover ── */
-    .cert-card {
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-    }
-    .cert-card:hover {
-      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
-      transform: translateY(-2px);
-    }
-
-    /* ── Section reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(.25,.46,.45,.94), transform 0.7s cubic-bezier(.25,.46,.45,.94);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── Hamburger animation ── */
-    .hamburger-line {
-      transition: transform 0.3s ease, opacity 0.3s ease;
-      transform-origin: center;
-    }
-    .hamburger-open .hamburger-line:nth-child(1) {
-      transform: rotate(45deg) translate(5px, 5px);
-    }
-    .hamburger-open .hamburger-line:nth-child(2) {
-      opacity: 0;
-    }
-    .hamburger-open .hamburger-line:nth-child(3) {
-      transform: rotate(-45deg) translate(7px, -6px);
-    }
-
-    /* ── Mobile menu ── */
-    .mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease;
-    }
-    .mobile-menu.open {
-      max-height: 600px;
-    }
-
-    /* ── Timeline connector ── */
-    .timeline-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #1a1a1a;
-      flex-shrink: 0;
-      margin-top: 7px;
-    }
-    .timeline-dot-hollow {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1.5px solid #999;
-      flex-shrink: 0;
-      margin-top: 7px;
-    }
-
-    /* ── Divider ── */
-    .divider {
-      border: none;
-      border-top: 1px solid #e8e5df;
-      margin: 0;
-    }
-
-    /* ── Buttons ── */
-    .btn-outline {
-      border: 1px solid #1a1a1a;
-      color: #1a1a1a;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .btn-outline:hover {
-      background-color: #1a1a1a;
-      color: #ffffff;
-    }
-    .btn-solid {
-      background-color: #1a1a1a;
-      color: #ffffff;
-      transition: background-color 0.3s ease;
-    }
-    .btn-solid:hover {
-      background-color: #2c2c2c;
-    }
-
-    /* ── Subtle pulse for "current" badge ── */
-    @keyframes soft-pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-    .soft-pulse {
-      animation: soft-pulse 2s ease-in-out infinite;
-    }
-
-    /* ── Contact card icon lift ── */
-    .contact-card svg {
-      transition: transform 0.3s ease;
-    }
-    .contact-card:hover svg {
-      transform: translateY(-2px);
-    }
-
-    /* ── Profile photo hover overlay ── */
-    .profile-photo-wrapper {
-      position: relative;
-      display: inline-block;
-      border-radius: 9999px;
-      overflow: hidden;
-    }
-    .profile-photo-wrapper img {
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .profile-photo-wrapper:hover img {
-      transform: scale(1.04);
-    }
-    .profile-overlay {
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.38);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      backdrop-filter: blur(1px);
-    }
-    .profile-photo-wrapper:hover .profile-overlay {
-      opacity: 1;
-    }
-    .profile-overlay-text {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.92);
-      text-align: center;
-      line-height: 1.4;
-      padding: 0 12px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-    }
-
-    /* ── Selection color ── */
-    ::selection {
-      background-color: #1a1a1a;
-      color: #ffffff;
-    }
-  </style>
-</head>
-<body class="bg-cream text-ink antialiased">
-
-  <!-- ════════════════════════════════════════════════════════
-       NAVBAR
-       ════════════════════════════════════════════════════════ -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Name / Logo -->
-      <a href="#hero" class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-ink hover:opacity-70 transition-opacity whitespace-nowrap flex-shrink-0" aria-label="Sangam Parajuli – Home">
-        Sangam Parajuli
-      </a>
-
-      <!-- Desktop Nav -->
-      <div class="hidden xl:flex items-center gap-6 ml-12">
-        <a href="#education" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Education</a>
-        <a href="#publications" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Publications</a>
-        <a href="#experience" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Experience</a>
-        <a href="#projects" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Projects</a>
-        <a href="#certifications" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Certifications</a>
-        <a href="#skills" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Skills</a>
-        <a href="#contact" class="nav-link text-[13px] font-sans text-muted hover:text-ink transition-colors tracking-wide uppercase">Contact</a>
-        <div class="flex items-center gap-2 ml-4 pl-4 border-l border-border">
-          <a href="{{ url_for('static', filename='resume_v1.pdf') }}" target="_blank" class="font-sans text-[11px] tracking-wide text-muted hover:text-ink border border-border px-3 py-1.5 rounded-full transition-colors">View CV</a>
-          <a href="{{ url_for('static', filename='resume_v1.pdf') }}" download class="font-sans text-[11px] tracking-wide text-white bg-ink px-3 py-1.5 rounded-full hover:bg-accent transition-colors">↓ Download</a>
+{# ═══════════════ HERO / ABOUT ═══════════════ #}
+<section id="about" class="pt-28 sm:pt-36 pb-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
+      <div class="order-2 lg:order-1 text-center lg:text-left">
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
+          {% for key, link in profile.links.items() %}
+          <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline bg-white text-[13px] px-3.5 py-1.5">{{ icon(key, 'w-4 h-4') }} {{ link.label }}</a>
+          {% endfor %}
+          <a href="mailto:{{ profile.email }}" class="btn btn-outline bg-white text-[13px] px-3.5 py-1.5" title="{{ profile.email }}">{{ icon('email', 'w-4 h-4') }} Email</a>
         </div>
+        <p class="eyebrow mb-5">Speech · Efficient ML · Computer Architecture</p>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-4">{{ profile.name }}</h1>
+        <p class="text-lg sm:text-xl text-ink font-medium mb-2">{{ profile.role }}</p>
+        <p class="text-sm text-muted mb-7">
+          <span class="inline-block align-middle w-2 h-2 mr-2 -mt-0.5 rounded-full bg-emerald-500"></span>{{ profile.credential }}
+        </p>
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7 font-light">{{ profile.summary }}</p>
+
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-9">
+          {% for topic in profile.interests %}<span class="chip chip-accent">{{ topic }}</span>{% endfor %}
+        </div>
+
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+          <a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener" class="btn btn-solid text-sm px-5 py-2.5">View CV {{ icon('external', 'w-4 h-4') }}</a>
+          <a href="{{ url_for('static', filename=profile.cv) }}" download class="btn btn-outline p-2.5" aria-label="Download CV (PDF)" title="Download PDF">{{ icon('download', 'w-4 h-4') }}</a>
+          <a href="#publications" class="btn btn-outline text-sm px-5 py-2.5">Publications</a>
+          <a href="#contact" class="btn btn-outline text-sm px-5 py-2.5">Contact</a>
+        </div>
+
       </div>
 
-      <!-- Mobile Hamburger -->
-      <button id="hamburger" class="xl:hidden flex flex-col gap-1.5 p-2 -mr-2" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="hamburger-line block w-6 h-[1.5px] bg-ink rounded-full"></span>
-        <span class="hamburger-line block w-6 h-[1.5px] bg-ink rounded-full"></span>
-        <span class="hamburger-line block w-6 h-[1.5px] bg-ink rounded-full"></span>
-      </button>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu xl:hidden bg-white border-t border-border">
-      <div class="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-4">
-        <a href="#education" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Education</a>
-        <a href="#publications" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Publications / Preprints</a>
-        <a href="#experience" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Experience</a>
-        <a href="#projects" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Projects</a>
-        <a href="#certifications" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Certifications</a>
-        <a href="#skills" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Skills</a>
-        <a href="#contact" class="mobile-link text-sm font-sans text-muted hover:text-ink transition-colors">Contact</a>
-        <div class="pt-4 border-t border-border">
-          <p class="font-sans text-[11px] tracking-[0.2em] uppercase text-subtle mb-3">Connect</p>
-          <div class="flex items-center gap-5">
-            <a href="https://github.com/Sangameeee" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="text-subtle hover:text-ink transition-colors duration-300">
-              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/sangamparajuli" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="text-subtle hover:text-ink transition-colors duration-300">
-              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="mailto:contactme300@gmail.com" aria-label="Send email" class="text-subtle hover:text-ink transition-colors duration-300">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-            </a>
-            <a href="https://huggingface.co/gam30" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face profile" class="text-subtle hover:text-ink transition-colors duration-300">
-              <img src="{{ url_for('static', filename='images/huggingface-icon.svg') }}" alt="Hugging Face" class="w-7 h-7" loading="lazy">
-            </a>
-            <a href="https://www.researchgate.net/profile/Sangam-Parajuli-2?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile" class="text-subtle hover:text-ink transition-colors duration-300">
-              <img src="{{ url_for('static', filename='images/researchgate-icon.svg') }}" alt="ResearchGate" class="w-7 h-7 rounded-full shadow-sm" loading="lazy">
-            </a>
-          </div>
-        </div>
-        <div class="flex gap-2 pt-4 border-t border-border">
-          <a href="{{ url_for('static', filename='resume_v1.pdf') }}" target="_blank" class="font-sans text-xs tracking-wide text-muted hover:text-ink border border-border px-3 py-1.5 rounded-full transition-colors">View CV</a>
-          <a href="{{ url_for('static', filename='resume_v1.pdf') }}" download class="font-sans text-xs tracking-wide text-white bg-ink px-3 py-1.5 rounded-full hover:bg-accent transition-colors">↓ Download</a>
+      <div class="order-1 lg:order-2 flex justify-center">
+        <div class="photo w-44 h-44 sm:w-56 sm:h-56 lg:w-72 lg:h-72 border-4 border-white shadow-lg">
+          <img src="{{ url_for('static', filename=profile.photo) }}" alt="Portrait of {{ profile.name }}" class="w-full h-full object-cover">
+          <span class="photo-caption">{{ profile.photo_caption }}</span>
         </div>
       </div>
     </div>
-  </nav>
 
-  <!-- ════════════════════════════════════════════════════════
-       HERO
-       ════════════════════════════════════════════════════════ -->
-  <section id="hero" class="min-h-screen flex items-center justify-center pt-16">
-    <div class="max-w-4xl mx-auto px-6 py-20">
-      <div class="flex justify-center mb-10">
-        <div class="inline-flex items-center gap-8 bg-white border border-border px-6 py-3 rounded-full shadow-sm">
-          <a href="https://github.com/Sangameeee" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="group relative text-subtle hover:text-ink transition-colors duration-300">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-xs text-white opacity-0 invisible transition-opacity duration-200 group-hover:opacity-100 group-hover:visible">@Sangameeee</span>
-          </a>
-          <a href="https://www.linkedin.com/in/sangamparajuli" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="text-subtle hover:text-ink transition-colors duration-300">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:sangamparajuli99@gmail.com" aria-label="Send email" class="group relative text-subtle hover:text-ink transition-colors duration-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-            <span class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-xs text-white opacity-0 invisible transition-opacity duration-200 group-hover:opacity-100 group-hover:visible">sangamparajuli99@gmail.com</span>
-          </a>
-          <a href="https://huggingface.co/gam30" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face profile" class="group relative text-subtle hover:text-ink transition-colors duration-300">
-            <img src="{{ url_for('static', filename='images/huggingface-icon.svg') }}" alt="Hugging Face" class="w-5 h-5" loading="lazy">
-            <span class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-xs text-white opacity-0 invisible transition-opacity duration-200 group-hover:opacity-100 group-hover:visible">gam30</span>
-          </a>
-          <a href="https://www.researchgate.net/profile/Sangam-Parajuli-2?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile" class="group relative text-subtle hover:text-ink transition-transform duration-300 hover:scale-110">
-            <img src="{{ url_for('static', filename='images/researchgate-icon.svg') }}" alt="ResearchGate" class="w-5 h-5 rounded-full shadow-sm" loading="lazy">
-            <span class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 text-xs text-white opacity-0 invisible transition-opacity duration-200 group-hover:opacity-100 group-hover:visible">ResearchGate</span>
-          </a>
-        </div>
-      </div>
-      <div class="flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16">
-        <!-- Text -->
-        <div class="flex-1 text-center md:text-left">
-          <p class="font-sans text-xs sm:text-sm tracking-[0.35em] uppercase text-subtle mb-6 font-light">Computer Engineering</p>
-          <h1 class="font-serif text-5xl sm:text-6xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-4 tracking-tight">
-            Sangam Parajuli
-          </h1>
-          <p class="font-sans text-sm sm:text-base font-medium tracking-wide text-ink mb-6 flex items-center justify-center md:justify-start gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-            Nepal Engineering Association Licensed Computer Engineer
-          </p>
-          <p class="font-sans text-base sm:text-lg md:text-xl text-muted leading-relaxed max-w-xl mb-8 font-light">
-            Computer Engineer from IOE Thapathali Campus, Tribhuvan University. Passionate about machine learning, speech processing, and building meaningful software.
-          </p>
-      <div class="inline-flex items-center gap-2.5 bg-white border border-border px-5 py-2.5 rounded-full shadow-sm mb-8">
-        <!-- <span class="w-2 h-2 bg-emerald-500 rounded-full soft-pulse"></span>
-        <span class="font-sans text-xs sm:text-sm text-muted tracking-wide">Currently building multilingual ASR / TTS systems</span> -->
-      </div>
-        </div>
-        <!-- Profile Photo -->
-        <div class="flex-shrink-0">
-          <div class="profile-photo-wrapper w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 border-4 border-white shadow-lg">
-            <img src="{{ url_for('static', filename='images/profile_new.jpg') }}" alt="Sangam Parajuli" class="w-full h-full object-cover" loading="lazy">
-            <div class="profile-overlay">
-              <span class="profile-overlay-text">Me at 5000M</span>
-            </div>
-          </div>
-        </div>
-      </div>
+  </div>
+</section>
+
+{# ═══════════════ EDUCATION & CERTIFICATIONS ═══════════════ #}
+<section id="education" class="section reveal">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12">
+    <div>
+      <header class="mb-8">
+        <p class="eyebrow mb-2">Background</p>
+        <h2 class="section-title">Education</h2>
+      </header>
+      {% for e in education %}
+      <article class="card p-6 sm:p-7">
+        <p class="text-sm text-subtle mb-2">{{ e.period }}</p>
+        <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug mb-1.5">{{ e.degree }}</h3>
+        <p class="text-[15px] text-muted leading-relaxed mb-3">{{ e.school }}</p>
+        <p class="text-sm text-subtle inline-flex items-center gap-1.5">{{ icon('pin', 'w-3.5 h-3.5') }}{{ e.location }}</p>
+      </article>
+      {% endfor %}
+      <p class="text-sm text-muted mt-5"><span class="inline-block align-middle w-2 h-2 mr-2 -mt-0.5 rounded-full bg-emerald-500"></span>{{ profile.credential }}</p>
     </div>
-  </section>
 
-  <!-- ════════════════════════════════════════════════════════
-       EDUCATION
-       ════════════════════════════════════════════════════════ -->
-  <section id="education" class="reveal py-24 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 text-center">Education</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-14"></div>
-      <div class="space-y-6">
-        <!-- Bachelor's -->
-        <div class="bg-white border border-border p-7 sm:p-9 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug">Bachelors in Computer Engineering</h3>
-              <p class="font-sans text-muted text-sm sm:text-[15px] mt-1.5 leading-relaxed">Institute of Engineering (IOE), Thapathali Campus, Tribhuvan University</p>
-            </div>
-            <span class="font-sans text-xs sm:text-sm text-subtle whitespace-nowrap tracking-wide">2022 May – 2026 May</span>
-          </div>
-          <p class="font-sans text-subtle text-sm flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-            Kathmandu, Nepal
-          </p>
-        </div>
-        <!-- Higher Secondary -->
-      </div>
+    <div>
+      <header class="mb-8">
+        <p class="eyebrow mb-2">Courses</p>
+        <h2 class="section-title">Certifications</h2>
+      </header>
+      <ul class="card divide-y divide-border">
+        {% for c in certifications %}
+        <li>
+          <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-4 p-5 hover:bg-ivory transition-colors">
+            <span>
+              <span class="block text-[15px] font-medium leading-snug group-hover:underline underline-offset-2 decoration-border">{{ c.title }}</span>
+              <span class="block text-sm text-subtle mt-1">{{ c.issuer }}</span>
+            </span>
+            <span class="text-subtle mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">{{ icon('external', 'w-4 h-4') }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <hr class="divider max-w-3xl mx-auto">
+{# ═══════════════ PUBLICATIONS ═══════════════ #}
+<section id="publications" class="section reveal">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <header class="mb-10">
+      <p class="eyebrow mb-2">Research</p>
+      <h2 class="section-title">Publications &amp; Preprints</h2>
+    </header>
 
-  <!-- ════════════════════════════════════════════════════════
-       PUBLICATIONS / PREPRINTS
-       ════════════════════════════════════════════════════════ -->
-  <section id="publications" class="reveal py-24 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 text-center">Publications / Preprints</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-14"></div>
-      <div class="space-y-6">
-
-        <div class="bg-white border border-border p-7 sm:p-9 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
-            <div>
-              <span class="inline-block font-sans text-[11px] font-medium tracking-wider uppercase bg-[#f5f3ef] border border-border px-2.5 py-1 text-subtle rounded-sm mb-3">Preprint &bull; Computer Architecture</span>
-              <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug text-ink">
-                Racing Versus Routing for Hiding DRAM Refresh Stalls with Cross-Channel Replicas
-              </h3>
-            </div>
-            <span class="font-sans text-xs sm:text-sm text-subtle whitespace-nowrap tracking-wide">2026</span>
+    <ol class="space-y-6">
+      {% for pub in publications %}
+      <li class="card card-hover p-6 sm:p-8">
+        <div class="grid md:grid-cols-[9rem_1fr] gap-x-6 gap-y-3">
+          <div class="flex md:flex-col items-center md:items-start gap-3 md:gap-2">
+            <span class="font-serif text-2xl font-semibold text-ink">{{ pub.year }}</span>
+            <span class="chip whitespace-nowrap">{{ pub.area }}</span>
           </div>
+          <div>
+            <h3 class="font-serif text-xl sm:text-[22px] font-semibold leading-snug mb-2">{{ pub.title }}</h3>
+            <p class="text-sm text-muted mb-1">
+              {% for a in pub.authors %}{% if a == profile.name %}<strong class="text-ink font-semibold">{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+            </p>
+            <p class="text-sm text-subtle italic mb-{{ '2' if pub.status else '4' }}">{{ pub.venue }}, {{ pub.year }}{% if pub.doi %} · DOI <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer" class="text-link not-italic font-mono text-[13px]">{{ pub.doi }}</a>{% endif %}</p>
+            {% if pub.status %}<p class="mb-4"><span class="chip chip-accent">{{ pub.status }}</span></p>{% endif %}
+            <p class="text-[15px] text-muted leading-relaxed {{ 'mb-5' if pub.links or not pub.status }}">{{ pub.abstract }}</p>
 
-          <p class="font-sans text-sm text-subtle mb-3">
-            <span class="font-medium text-ink/80">Authors:</span> Saurav Katwal, <span class="font-semibold text-ink">Sangam Parajuli</span>, Sudin Shrestha, Bibek Gyawali
-          </p>
-
-          <p class="font-sans text-muted text-sm sm:text-[15px] leading-relaxed mb-5">
-            Dynamic random-access memory (DRAM) periodic refreshes block read access and amplify tail latency (up to 34&times; at the 99th percentile). This study evaluates racing versus routing for using cross-channel replicas to mitigate tail latency and refresh stalls in gem5 and Ramulator 2 simulation models, proposing an adaptive decision procedure based on memory traffic trade-offs.
-          </p>
-
-          <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2 font-sans text-xs sm:text-sm text-subtle">
-              <span class="font-medium text-ink">DOI:</span>
-              <a href="https://doi.org/10.2139/ssrn.7537683" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm text-ink underline underline-offset-4 decoration-border hover:decoration-ink hover:text-ink transition-colors">
-                10.2139/ssrn.7537683
-              </a>
+            {# In-press papers get no links or BibTeX until they are published. #}
+            {% if pub.links or not pub.status %}
+            <div class="flex flex-wrap items-center gap-2">
+              {% for l in pub.links %}
+              <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn {{ 'btn-solid' if loop.first else 'btn-outline' }} text-xs px-3.5 py-1.5">{{ link_icon(l.label) }} {{ l.label }}</a>
+              {% endfor %}
+              {% if not pub.status %}
+              <button type="button" class="btn btn-outline text-xs px-3.5 py-1.5 no-print" data-bibtex-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>
+              {% endif %}
             </div>
-            <div class="flex items-center gap-3">
-              <a href="https://doi.org/10.2139/ssrn.7537683" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs font-sans px-4 py-2 rounded-full inline-flex items-center gap-1.5 hover:bg-ink hover:text-white transition-colors">
-                <span>View Paper</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
+            {% endif %}
 
-        <div class="bg-white border border-border p-7 sm:p-9 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
-            <div>
-              <span class="inline-block font-sans text-[11px] font-medium tracking-wider uppercase bg-[#f5f3ef] border border-border px-2.5 py-1 text-subtle rounded-sm mb-3">Preprint &bull; Speech Recognition</span>
-              <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug text-ink">
-                Efficiency Over Scale: A Lightweight Approach to Nepali Automatic Speech Recognition
-              </h3>
-            </div>
-            <span class="font-sans text-xs sm:text-sm text-subtle whitespace-nowrap tracking-wide">2026</span>
-          </div>
-
-          <p class="font-sans text-sm text-subtle mb-3">
-            <span class="font-medium text-ink/80">Authors:</span> <span class="font-semibold text-ink">Sangam Parajuli</span>, Saurav Katwal, Shaswot Poudyal, Shreejay Shakya, Bibek Gyawali
-          </p>
-
-          <p class="font-sans text-muted text-sm sm:text-[15px] leading-relaxed mb-5">
-            Automatic speech recognition for Nepali has mostly relied on oversized multilingual models that struggle to run efficiently on everyday hardware. In this paper, we fine-tune a compact 129M parameter IndicConformer hybrid CTC/RNNT model specifically for Nepali speech. It reaches a 31.40% word error rate on clean FLEURS Nepali, outperforming both Whisper Small (69.5%) and Whisper Medium (54.4%) while using a fraction of their parameters, and holds up at 33.75% WER under noisy conditions. Dynamic INT8 quantization brings the final deployable model down to 133.9 MB, making fast CPU transcription practical without requiring a dedicated GPU.
-          </p>
-
-          <div class="pt-4 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-xs sm:text-sm text-subtle">
-              <div class="flex items-center gap-2">
-                <span class="font-medium text-ink">DOI:</span>
-                <a href="https://doi.org/10.13140/RG.2.2.33145.63849" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm text-ink underline underline-offset-4 decoration-border hover:decoration-ink hover:text-ink transition-colors">
-                  10.13140/RG.2.2.33145.63849
-                </a>
+            {% if not pub.status %}
+            <div id="bib-{{ pub.key }}" class="bibtex">
+              <div>
+                <div class="relative mt-4">
+<pre id="bib-text-{{ pub.key }}" class="text-[12px] leading-relaxed bg-ivory border border-border rounded p-4 pr-20 overflow-x-auto font-mono text-muted">@misc{ {{- pub.key }},
+  title  = { {{- pub.title -}} },
+  author = { {{- pub.authors | join(' and ') -}} },
+  year   = { {{- pub.year -}} },
+  note   = { {{- pub.venue -}} },
+  doi    = { {{- pub.doi -}} }
+}</pre>
+                  <button type="button" class="absolute top-2 right-2 btn btn-outline bg-white text-[11px] px-2.5 py-1" data-copy data-copy-from="bib-text-{{ pub.key }}">{{ icon('copy', 'w-3 h-3') }}<span data-label>Copy</span></button>
+                </div>
               </div>
-              <span class="text-border hidden sm:inline">&bull;</span>
-              <a href="https://huggingface.co/gam30/nepali-automatic-speech-recognition" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1.5 underline underline-offset-4 decoration-border hover:decoration-ink">
-                <img src="{{ url_for('static', filename='images/huggingface-icon.svg') }}" alt="Hugging Face" class="w-3.5 h-3.5" loading="lazy">
-                <span>Model</span>
-              </a>
-              <span class="text-border">&bull;</span>
-              <a href="https://huggingface.co/datasets/gam30/Nepali-asr-train-val" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1 underline underline-offset-4 decoration-border hover:decoration-ink">
-                <span>Dataset</span>
-              </a>
-              <span class="text-border">&bull;</span>
-              <a href="https://huggingface.co/datasets/gam30/nepali-asr-test-set-all-noisy" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1 underline underline-offset-4 decoration-border hover:decoration-ink">
-                <span>Noisy Benchmark</span>
-              </a>
             </div>
-            <div class="flex items-center gap-3">
-              <a href="https://www.researchgate.net/publication/417625098_Efficiency_Over_Scale_A_Lightweight_Approach_to_Nepali_Automatic_Speech_Recognition" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs font-sans px-4 py-2 rounded-full inline-flex items-center gap-1.5 hover:bg-ink hover:text-white transition-colors">
-                <span>View Paper</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-              </a>
-            </div>
+            {% endif %}
           </div>
         </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
 
+{# ═══════════════ EXPERIENCE ═══════════════ #}
+<section id="experience" class="section reveal">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <header class="mb-10">
+      <p class="eyebrow mb-2">Industry</p>
+      <h2 class="section-title">Experience</h2>
+    </header>
+
+    {% for job in experience %}
+    <article class="card p-6 sm:p-8 grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-4">
+      <div class="text-sm text-subtle space-y-1">
+        <p class="text-ink font-medium">{{ job.period }}</p>
+        <p class="inline-flex items-center gap-1.5">{{ icon('pin', 'w-3.5 h-3.5') }}{{ job.location }}</p>
       </div>
-    </div>
-  </section>
+      <div>
+        <h3 class="font-serif text-xl sm:text-[22px] font-semibold leading-snug">{{ job.role }}</h3>
+        <p class="text-[15px] text-muted mb-4"><a href="{{ job.org_url }}" target="_blank" rel="noopener noreferrer" class="text-link">{{ job.org }}</a></p>
+        <p class="text-[15px] text-muted leading-relaxed mb-4">{{ job.summary }}</p>
+        <ul class="space-y-2.5 mb-5">
+          {% for p in job.points %}
+          <li class="flex gap-3 text-[15px] text-muted leading-relaxed"><span class="mt-[9px] w-1.5 h-1.5 rounded-full bg-sage flex-shrink-0"></span><span>{{ p }}</span></li>
+          {% endfor %}
+        </ul>
+        <div class="flex flex-wrap items-center gap-2">
+          {% for t in job.tags %}<span class="chip">{{ t }}</span>{% endfor %}
+          {% if job.document %}
+          <a href="{{ url_for('static', filename=job.document.file) }}" target="_blank" rel="noopener" class="btn btn-outline text-xs px-3.5 py-1.5 sm:ml-auto">{{ job.document.label }} {{ icon('external', 'w-3 h-3') }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-  <hr class="divider max-w-3xl mx-auto">
+{# ═══════════════ PROJECTS ═══════════════ #}
+<section id="projects" class="section reveal">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <header class="mb-10">
+      <p class="eyebrow mb-2">Selected work</p>
+      <h2 class="section-title">Projects</h2>
+    </header>
 
-  <!-- ════════════════════════════════════════════════════════
-       EXPERIENCE
-       ════════════════════════════════════════════════════════ -->
-  <section id="experience" class="reveal py-24 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 text-center">Experience</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-14"></div>
-      <div class="space-y-6">
-
-        <div class="bg-white border border-border p-7 sm:p-9 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
-            <div>
-              <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug">AI Research Intern</h3>
-              <p class="font-sans text-muted text-sm sm:text-[15px] mt-1.5">
-                <a href="https://wiseyak.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-border hover:decoration-ink hover:text-ink transition-colors">Wiseyak</a>
-              </p>
-            </div>
-            <div class="flex flex-col items-start sm:items-end gap-2">
-              <span class="font-sans text-xs sm:text-sm text-subtle whitespace-nowrap tracking-wide">Dec 2025 – March 2026</span>
-              <a href="{{ url_for('static', filename='images/intern_letter.pdf') }}" target="_blank" rel="noopener noreferrer" class="btn-outline text-xs font-sans px-4 py-2 rounded-full">Internship Certificate</a>
-            </div>
+    <div class="space-y-8">
+      {% for p in featured_projects %}
+      <article class="card overflow-hidden grid lg:grid-cols-2">
+        <div class="p-6 sm:p-8 {% if loop.index is even %}lg:order-2{% endif %}">
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold leading-snug mb-4">{{ p.title }}</h3>
+          <div class="flex flex-wrap gap-2 mb-5">
+            {% for l in p.links %}
+            <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-xs px-3.5 py-1.5">{{ link_icon(l.label) }} {{ l.label }}</a>
+            {% endfor %}
           </div>
-          <p class="font-sans text-muted text-sm sm:text-[15px] leading-relaxed mb-4">
-            Contributing to the Speech team in building multilingual end-to-end Automatic Speech Recognition (ASR) and Text-to-Speech (TTS) systems with support for English, Nepali, Hindi, and Maithili.
-          </p>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3 font-sans text-muted text-sm sm:text-[15px] leading-relaxed">
-              <span class="timeline-dot"></span>
-              <span>Led data refinement pipelines to ensure high-quality, clean training corpora for multilingual ASR model development.</span>
-            </li>
-            <li class="flex items-start gap-3 font-sans text-muted text-sm sm:text-[15px] leading-relaxed">
-              <span class="timeline-dot"></span>
-              <span>Performed domain classification to organize and categorize speech data across diverse topics, improving model generalization and robustness.</span>
-            </li>
-            <li class="flex items-start gap-3 font-sans text-muted text-sm sm:text-[15px] leading-relaxed">
-              <span class="timeline-dot"></span>
-              <span>Drove continuous improvement of ASR models through iterative experimentation, error analysis, and fine-tuning across all supported languages.</span>
-            </li>
-            <li class="flex items-start gap-3 font-sans text-muted text-sm sm:text-[15px] leading-relaxed">
-              <span class="timeline-dot"></span>
-              <span>Collaborated cross-functionally to align speech system capabilities with real-world product requirements.</span>
-            </li>
+          <p class="text-[15px] text-muted leading-relaxed mb-5">{{ p.summary }}</p>
+
+          {% if p.results %}
+          <dl class="grid grid-cols-2 gap-3 mb-5">
+            {% for r in p.results %}
+            <div class="bg-ivory border border-border rounded px-3 py-2.5">
+              <dd class="text-lg font-semibold tracking-tight">{{ r.value }}</dd>
+              <dt class="text-[12px] text-subtle leading-tight">{{ r.label }}</dt>
+            </div>
+            {% endfor %}
+          </dl>
+          {% endif %}
+
+          <ul class="space-y-2 mb-5">
+            {% for pt in p.points %}
+            <li class="flex gap-3 text-sm text-muted leading-relaxed"><span class="mt-[8px] w-1.5 h-1.5 rounded-full bg-sage flex-shrink-0"></span><span>{{ pt }}</span></li>
+            {% endfor %}
           </ul>
+
+          <div class="flex flex-wrap gap-1.5">
+            {% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}
+          </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-
-
-  <hr class="divider max-w-3xl mx-auto">
-
-  <!-- ════════════════════════════════════════════════════════
-       PROJECTS
-       ════════════════════════════════════════════════════════ -->
-  <section id="projects" class="reveal py-24 sm:py-28">
-    <div class="max-w-4xl mx-auto px-6">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 text-center">Projects</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-14"></div>
-      <div class="space-y-16">
-
-        <!-- ── Project 1: Multilingual Audio to Audio ── -->
-        <article class="project-card bg-white border border-border shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="p-7 sm:p-8">
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold mb-3 leading-snug">Nepali and English Multilingual Audio to Audio</h3>
-            <div class="flex flex-wrap items-center gap-5 mb-5">
-              <a href="https://github.com/Sangameeee/Nepali-audio-to-audio-pipeline" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="https://huggingface.co/gam30/nepali-automatic-speech-recognition" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <img src="{{ url_for('static', filename='images/huggingface-icon.svg') }}" alt="Hugging Face" class="w-4 h-4" loading="lazy">
-                Hugging Face
-              </a>
-              <a href="https://www.researchgate.net/publication/405475700_Dual_Transformer_Pipeline_with_Conformer-Based_Speech_Recognition_for_nepali_language_and_Decoder-Only_Language_Modeling" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <img src="{{ url_for('static', filename='images/researchgate-icon.svg') }}" alt="ResearchGate" class="w-4 h-4 rounded-full" loading="lazy">
-                ResearchGate Paper
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Python</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">NVIDIA NeMo</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">PyTorch</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Conformer ASR</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">GPT-2</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">RAG</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">FAISS</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">ONNX</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">INT8 Quantization</span>
-            </div>
-            <ul class="font-sans text-sm sm:text-[15px] text-muted leading-[1.85] space-y-2.5 mb-6 list-disc list-outside ml-5">
-              <li>Designed and implemented a fully modular bilingual (English + Nepali) conversational AI pipeline, decoupling ASR, language modeling, RAG-based retrieval, translation, and text-to-speech into separately trainable and swappable components.</li>
-              <li>Fine-tuned Conformer-based ASR models for both languages, achieving 6.14% WER on LibriSpeech (English) and 31.40% WER and 11.51% CER on the Nepali FLEURS test set, surpassing all Whisper variants while using fewer parameters.</li>
-              <li>Built a custom decoder-only transformer language model (GPT-2 architecture) with a FAISS-backed Retrieval-Augmented Generation system trained on recent Nepali news, reducing hallucination and improving factual grounding (BERTScore-F1: 0.9303, ROUGE-L: 0.5862).</li>
-              <li>Applied ONNX export and INT8 dynamic quantization to compress the Nepali ASR model from 493 MB to 134 MB (71.5% reduction) with negotiable performance change, enabling deployment on resource-constrained hardware.</li>
-            </ul>
-            <!-- Image Carousel -->
-            <div class="carousel relative w-full mb-5 overflow-hidden rounded border border-border bg-cream" data-carousel>
-              <div class="carousel-track flex transition-transform duration-500 ease-in-out">
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/audio_1.png') }}" alt="Multilingual audio project screenshot 1" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/audio_2.png') }}" alt="Multilingual audio project screenshot 2" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
+        <div class="relative bg-cream border-t lg:border-t-0 {{ 'lg:border-r' if loop.index is even else 'lg:border-l' }} border-border flex flex-col justify-center" data-carousel>
+          <div class="overflow-hidden">
+            <div class="carousel-track flex">
+              {% for img in p.images %}
+              <div class="w-full flex-shrink-0 p-4 sm:p-6">
+                <img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" class="w-full h-64 sm:h-80 lg:h-[26rem] object-contain" loading="lazy">
               </div>
-              <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Previous">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Next">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <div class="carousel-dots flex justify-center gap-2 py-3"></div>
+              {% endfor %}
             </div>
           </div>
-        </article>
+          {% if p.images|length > 1 %}
+          <button class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-border shadow-sm flex items-center justify-center" aria-label="Previous image">{{ icon('chev-left', 'w-4 h-4') }}</button>
+          <button class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-border shadow-sm flex items-center justify-center" aria-label="Next image">{{ icon('chev-right', 'w-4 h-4') }}</button>
+          {% endif %}
+          <div class="carousel-dots flex justify-center items-center gap-1.5 pb-4"></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
 
-        <!-- ── Project 1: Graphical Content Recognition ── -->
-        <article class="project-card bg-white border border-border shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="p-7 sm:p-8">
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold mb-3 leading-snug">Graphical Content Recognition with Editable Charts and Layout Retention</h3>
-            <div class="flex flex-wrap items-center gap-5 mb-5">
-              <a href="https://github.com/Sangameeee/Graphical-Content-Recognition-with-Editable-Charts-and-Layout-Retention" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Python</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Detectron2 (R50_FPN_3x)</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">PaddleOCR</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">OpenCV</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">TensorFlow</span>
-            </div>
-            <ul class="font-sans text-sm sm:text-[15px] text-muted leading-[1.85] space-y-2.5 mb-6 list-disc list-outside ml-5">
-              <li>Converts static graphical documents (PDFs and images) into editable digital formats while preserving their original layout and structure.</li>
-              <li>Created a custom dataset to train a machine learning model that detects and processes text, tables, bar graphs, and pie charts.</li>
-              <li>Reconstructs each element in an editable form using tailored computer vision and OCR algorithms.</li>
-            </ul>
-            <!-- Image Carousel -->
-            <div class="carousel relative w-full mb-5 overflow-hidden rounded border border-border bg-cream" data-carousel>
-              <div class="carousel-track flex transition-transform duration-500 ease-in-out">
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/ML/1.png') }}" alt="ML Project screenshot 1" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/ML/2.png') }}" alt="ML Project screenshot 2" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/ML/3.png') }}" alt="ML Project screenshot 3" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/ML/4.png') }}" alt="ML Project screenshot 4" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-              </div>
-              <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Previous">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Next">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <div class="carousel-dots flex justify-center gap-2 py-3"></div>
-            </div>
-          </div>
-        </article>
+    <h3 class="font-serif text-xl font-semibold mt-16 mb-6">Other projects</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for p in other_projects %}
+      <article class="card card-hover p-6 flex flex-col">
+        <p class="eyebrow !text-subtle !tracking-[0.15em] mb-2">{{ p.kind }}</p>
+        <h4 class="font-serif text-lg font-semibold mb-2">{{ p.title }}</h4>
+        <div class="flex flex-wrap gap-4 text-sm mb-3">
+          {% for l in p.links %}
+          <a href="{{ url_for('static', filename=l.url) if l.static else l.url }}" target="_blank" rel="noopener noreferrer" class="text-link inline-flex items-center gap-1.5 text-ink">{{ link_icon(l.label) }} {{ l.label }}</a>
+          {% endfor %}
+        </div>
+        <p class="text-sm text-muted leading-relaxed mb-4 flex-1">{{ p.summary }}</p>
+        <div class="flex flex-wrap gap-1.5">{% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-        <!-- ── Project 2: Sathi ── -->
-        <article class="project-card bg-white border border-border shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="p-7 sm:p-8">
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold mb-3 leading-snug">Sathi: A Minimalist Social Media</h3>
-            <div class="flex flex-wrap items-center gap-5 mb-5">
-              <a href="https://justwriteit.onrender.com/" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Sangameeee/Sathi" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Python</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Django</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">SQLite</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Bootstrap</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">HTML5</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">CSS3</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">JavaScript</span>
-            </div>
-            <ul class="font-sans text-sm sm:text-[15px] text-muted leading-[1.85] space-y-2.5 mb-6 list-disc list-outside ml-5">
-              <li>A minimalistic family- and friend-focused social network prioritizing meaningful connections.</li>
-              <li>Users share updates, photos, views, and comments within a trusted circle.</li>
-              <li>Built with Django backend, SQLite database, and Bootstrap responsive frontend.</li>
-            </ul>
-            <!-- Image Carousel -->
-            <div class="carousel relative w-full mb-5 overflow-hidden rounded border border-border bg-cream" data-carousel>
-              <div class="carousel-track flex transition-transform duration-500 ease-in-out">
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/djangopic/partone.png') }}" alt="Sathi homepage" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/djangopic/part2.png') }}" alt="Sathi feed view" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/djangopic/home.png') }}" alt="Sathi home" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/djangopic/newpost.png') }}" alt="Sathi new post" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-              </div>
-              <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Previous">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Next">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <div class="carousel-dots flex justify-center gap-2 py-3"></div>
-            </div>
-          </div>
-        </article>
+{# ═══════════════ SKILLS ═══════════════ #}
+<section id="skills" class="section reveal">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <header class="mb-10">
+      <p class="eyebrow mb-2">Toolkit</p>
+      <h2 class="section-title">Skills</h2>
+    </header>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for g in skills %}
+      <div class="card p-6">
+        <h3 class="text-sm font-semibold tracking-wide uppercase text-ink mb-4" style="font-family: Inter, sans-serif">{{ g.group }}</h3>
+        <div class="flex flex-wrap gap-2">{% for s in g['items'] %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-        <!-- ── Project 3: CMMS ── -->
-        <article class="project-card bg-white border border-border shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="p-7 sm:p-8">
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold mb-3 leading-snug">CMMS (Class Marking and Management System)</h3>
-            <div class="flex flex-wrap items-center gap-5 mb-5">
-              <a href="https://github.com/Sangameeee/cmmsMini" target="_blank" rel="noopener noreferrer" class="font-sans text-[13px] text-subtle hover:text-ink transition-colors flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">C++</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Qt Framework</span>
-            </div>
-            <ul class="font-sans text-sm sm:text-[15px] text-muted leading-[1.85] space-y-2.5 mb-6 list-disc list-outside ml-5">
-              <li>A spreadsheet-style desktop application allowing users to manage data via rows and columns.</li>
-              <li>Perform calculations, and save/load files in CSV format.</li>
-              <li>Built with C++ and Qt Framework for data input, manipulation, and CSV saving, improving user productivity.</li>
-            </ul>
-            <!-- Image Carousel -->
-            <div class="carousel relative w-full mb-5 overflow-hidden rounded border border-border bg-cream" data-carousel>
-              <div class="carousel-track flex transition-transform duration-500 ease-in-out">
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/cmmspic/frontpage.png') }}" alt="CMMS front page" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-                <div class="carousel-slide w-full flex-shrink-0"><img src="{{ url_for('static', filename='images/cmmspic/homepage1.png') }}" alt="CMMS home page" class="w-full h-72 sm:h-96 object-contain" loading="lazy"></div>
-              </div>
-              <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Previous">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-border shadow flex items-center justify-center transition" aria-label="Next">
-                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <div class="carousel-dots flex justify-center gap-2 py-3"></div>
-            </div>
-          </div>
-        </article>
+{# ═══════════════ CONTACT ═══════════════ #}
+<section id="contact" class="section reveal">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+    <p class="eyebrow mb-2">Contact</p>
+    <h2 class="section-title mb-4">Get in touch</h2>
+    <p class="text-muted text-base sm:text-lg leading-relaxed font-light mb-10 max-w-xl mx-auto">
+      I'm happy to talk about research collaborations, engineering roles, or speech and language technology.
+    </p>
 
-        <!-- ── Project 4: Farty Rocket ── -->
-        <article class="project-card bg-white border border-border shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <div class="p-7 sm:p-8">
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold mb-3 leading-snug">Farty Rocket</h3>
-            <div class="flex flex-wrap items-center gap-5 mb-5">
-              <span class="font-sans text-[13px] text-subtle italic flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
-                Game Project
-              </span>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">C#</span>
-              <span class="font-sans text-[11px] border border-border px-2.5 py-1 text-subtle rounded-sm">Unity Engine</span>
-            </div>
-            <ul class="font-sans text-sm sm:text-[15px] text-muted leading-[1.85] space-y-2.5 mb-6 list-disc list-outside ml-5">
-              <li>A humorous side-scrolling arcade game inspired by Flappy Bird.</li>
-              <li>Players navigate a rocket propelled by strategic flatulence through obstacles.</li>
-              <li>Features 2D physics, collision detection, and engaging game mechanics.</li>
-            </ul>
-            <!-- Video -->
-            <div class="mb-5">
-              <video controls muted class="w-full max-h-[400px] bg-cream border border-border rounded object-contain" loading="lazy">
-                <source src="{{ url_for('static', filename='videos/videotoput.mp4') }}" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-        </article>
-
+    <div class="card p-6 sm:p-8 mb-6">
+      <a href="mailto:{{ profile.email }}" class="font-serif text-xl sm:text-2xl font-semibold text-link break-all">{{ profile.email }}</a>
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
+        <a href="mailto:{{ profile.email }}" class="btn btn-solid text-sm px-5 py-2.5">{{ icon('email', 'w-4 h-4') }} Email me</a>
+        <button type="button" class="btn btn-outline text-sm px-5 py-2.5" data-copy="{{ profile.email }}">{{ icon('copy', 'w-4 h-4') }}<span data-label>Copy address</span></button>
+        <a href="{{ url_for('contact_page') }}" class="btn btn-outline text-sm px-5 py-2.5">Send a message {{ icon('arrow', 'w-4 h-4') }}</a>
       </div>
     </div>
-  </section>
 
-  <hr class="divider max-w-3xl mx-auto">
-
-  <!-- ════════════════════════════════════════════════════════
-       CERTIFICATIONS
-       ════════════════════════════════════════════════════════ -->
-  <section id="certifications" class="reveal py-24 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 text-center">Certifications</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-14"></div>
-      <div class="space-y-4">
-
-        <a href="https://www.coursera.org/account/accomplishments/verify/9NBL56CCBD5K" target="_blank" rel="noopener noreferrer"
-           class="cert-card block bg-white border border-border p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] group">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h3 class="font-serif text-[15px] sm:text-base font-semibold leading-snug group-hover:underline underline-offset-2 decoration-border">Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning</h3>
-              <p class="font-sans text-xs sm:text-sm text-subtle mt-2">Coursera — DeepLearning.AI</p>
-            </div>
-            <svg class="w-4 h-4 text-subtle flex-shrink-0 mt-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-          </div>
-        </a>
-
-        <a href="https://www.coursera.org/account/accomplishments/verify/RNHGM87R9VV2" target="_blank" rel="noopener noreferrer"
-           class="cert-card block bg-white border border-border p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] group">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h3 class="font-serif text-[15px] sm:text-base font-semibold leading-snug group-hover:underline underline-offset-2 decoration-border">Supervised Machine Learning: Regression and Classification</h3>
-              <p class="font-sans text-xs sm:text-sm text-subtle mt-2">Coursera — Stanford / DeepLearning.AI</p>
-            </div>
-            <svg class="w-4 h-4 text-subtle flex-shrink-0 mt-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-          </div>
-        </a>
-
-        <a href="https://www.coursera.org/account/accomplishments/verify/MG10DRKWLGTN" target="_blank" rel="noopener noreferrer"
-           class="cert-card block bg-white border border-border p-6 sm:p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] group">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h3 class="font-serif text-[15px] sm:text-base font-semibold leading-snug group-hover:underline underline-offset-2 decoration-border">Data Analysis with Python</h3>
-              <p class="font-sans text-xs sm:text-sm text-subtle mt-2">Coursera — IBM</p>
-            </div>
-            <svg class="w-4 h-4 text-subtle flex-shrink-0 mt-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-          </div>
-        </a>
-
-      </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {% for key, link in profile.links.items() %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="card card-hover p-4 flex flex-col items-center gap-2 text-sm">
+        <span class="text-subtle">{{ icon(key, 'w-5 h-5') }}</span>
+        <span class="font-medium">{{ link.label }}</span>
+      </a>
+      {% endfor %}
     </div>
-  </section>
+    <p class="text-sm text-subtle mt-8 inline-flex items-center gap-1.5">{{ icon('pin', 'w-3.5 h-3.5') }}{{ profile.location }}</p>
+  </div>
+</section>
 
-  <hr class="divider max-w-3xl mx-auto">
-
-  <!-- ════════════════════════════════════════════════════════
-       SKILLS
-       ════════════════════════════════════════════════════════ -->
-  <section id="skills" class="reveal py-24 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4 text-center">Skills</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-14"></div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Programming Languages -->
-        <div class="bg-white border border-border p-7 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <h3 class="font-serif text-base sm:text-lg font-semibold mb-5 flex items-center gap-3">
-            <svg class="w-5 h-5 text-subtle" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
-            Programming Languages
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Python</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">C</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">C++</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">C#</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">JavaScript</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">SQL</span>
-          </div>
-        </div>
-
-        <!-- ML / AI -->
-        <div class="bg-white border border-border p-7 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <h3 class="font-serif text-base sm:text-lg font-semibold mb-5 flex items-center gap-3">
-            <svg class="w-5 h-5 text-subtle" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z"/></svg>
-            Machine Learning &amp; AI
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">TensorFlow</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Detectron2</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">PaddleOCR</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">OpenCV</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">NumPy</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">pandas</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Matplotlib</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">scikit-learn</span>
-          </div>
-        </div>
-
-        <!-- Web Development -->
-        <div class="bg-white border border-border p-7 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <h3 class="font-serif text-base sm:text-lg font-semibold mb-5 flex items-center gap-3">
-            <svg class="w-5 h-5 text-subtle" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
-            Web Development
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Flask</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Django</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">HTML5</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">CSS3</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Bootstrap</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Tailwind CSS</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">SQLite</span>
-          </div>
-        </div>
-
-        <!-- Tools & Platforms -->
-        <div class="bg-white border border-border p-7 sm:p-8 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-          <h3 class="font-serif text-base sm:text-lg font-semibold mb-5 flex items-center gap-3">
-            <svg class="w-5 h-5 text-subtle" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.656-5.657a7.007 7.007 0 010-9.9 7.007 7.007 0 019.9 0l5.657 5.656a7.007 7.007 0 010 9.9 7.007 7.007 0 01-9.9 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.656 5.657M15.75 9h-7.5"/></svg>
-            Tools &amp; Platforms
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Git</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">GitHub</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Unity Engine</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Qt Framework</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">Linux</span>
-            <span class="skill-tag font-sans text-sm border border-border px-3 py-1.5 cursor-default rounded-sm">REST APIs</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider max-w-3xl mx-auto">
-
-  <!-- ════════════════════════════════════════════════════════
-       CONTACT
-       ════════════════════════════════════════════════════════ -->
-  <section id="contact" class="reveal py-24 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6 text-center">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold mb-4">Get In Touch</h2>
-      <div class="w-12 h-[1px] bg-ink mx-auto mb-6"></div>
-      <p class="font-sans text-muted text-base sm:text-lg mb-14 max-w-lg mx-auto leading-relaxed font-light">
-        I'm always open to discussing new opportunities, collaborations, or just having a conversation about technology and research.
-      </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-        <a href="mailto:contactme300@gmail.com" class="contact-card bg-white border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow group text-center">
-          <svg class="w-6 h-6 mx-auto mb-3 text-subtle group-hover:text-ink transition-colors" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-          <p class="font-sans text-sm font-medium mb-1">Email</p>
-          <p class="font-sans text-xs text-subtle">sangamparajuli99<br>@gmail.com</p>
-        </a>
-
-        <a href="https://www.linkedin.com/in/sangamparajuli" target="_blank" rel="noopener noreferrer" class="contact-card bg-white border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow group text-center">
-          <svg class="w-6 h-6 mx-auto mb-3 text-subtle group-hover:text-ink transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          <p class="font-sans text-sm font-medium mb-1">LinkedIn</p>
-          <p class="font-sans text-xs text-subtle">/in/sangamparajuli</p>
-        </a>
-
-        <a href="https://github.com/Sangameeee" target="_blank" rel="noopener noreferrer" class="contact-card bg-white border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow group text-center">
-          <svg class="w-6 h-6 mx-auto mb-3 text-subtle group-hover:text-ink transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <p class="font-sans text-sm font-medium mb-1">GitHub</p>
-          <p class="font-sans text-xs text-subtle">@Sangameeee</p>
-        </a>
-
-        <div class="contact-card bg-white border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.03)] text-center">
-          <svg class="w-6 h-6 mx-auto mb-3 text-subtle" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-          <p class="font-sans text-sm font-medium mb-1">Location</p>
-          <p class="font-sans text-xs text-subtle">Kathmandu, Nepal</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════
-       FOOTER
-       ════════════════════════════════════════════════════════ -->
-  <footer class="border-t border-border py-10 mt-8 bg-white/50">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="font-sans text-sm text-subtle">
-          &copy; 2025 Sangam Parajuli
-        </p>
-        <p class="font-sans text-xs text-subtle tracking-wide">
-          Last updated — February 2026
-        </p>
-        <div class="flex items-center gap-5">
-          <a href="https://github.com/Sangameeee" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-subtle hover:text-ink transition-colors duration-300">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/sangamparajuli" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-subtle hover:text-ink transition-colors duration-300">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:contactme300@gmail.com" aria-label="Email" class="text-subtle hover:text-ink transition-colors duration-300">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          </a>
-          <a href="https://huggingface.co/gam30" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" class="text-subtle hover:text-ink transition-colors duration-300">
-            <img src="{{ url_for('static', filename='images/huggingface-icon.svg') }}" alt="Hugging Face" class="w-4 h-4" loading="lazy">
-          </a>
-          <a href="https://www.researchgate.net/profile/Sangam-Parajuli-2?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" class="text-subtle hover:text-ink transition-colors duration-300">
-            <img src="{{ url_for('static', filename='images/researchgate-icon.svg') }}" alt="ResearchGate" class="w-4 h-4 rounded-full shadow-sm" loading="lazy">
-          </a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ════════════════════════════════════════════════════════
-       JAVASCRIPT
-       ════════════════════════════════════════════════════════ -->
-  <script>
-    /* ── Mobile menu toggle ── */
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('hamburger-open');
-      hamburger.setAttribute('aria-expanded', isOpen);
-    });
-
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('hamburger-open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    /* ── Section reveal on scroll ── */
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);   // animate once
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    /* ── Navbar shadow on scroll ── */
-    const navbar = document.getElementById('navbar');
-    let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (y > 20) {
-        navbar.classList.add('shadow-sm');
-      } else {
-        navbar.classList.remove('shadow-sm');
-      }
-      lastScroll = y;
-    }, { passive: true });
-
-    /* ── Active nav link highlight ── */
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    function updateActiveNav() {
-      let current = '';
-      sections.forEach(section => {
-        if (window.scrollY >= section.offsetTop - 120) {
-          current = section.getAttribute('id');
-        }
-      });
-      navLinks.forEach(link => {
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
-      });
-    }
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
-
-    /* ── Image Carousels ── */
-    document.querySelectorAll('[data-carousel]').forEach(carousel => {
-      const track = carousel.querySelector('.carousel-track');
-      const slides = carousel.querySelectorAll('.carousel-slide');
-      const prevBtn = carousel.querySelector('.carousel-prev');
-      const nextBtn = carousel.querySelector('.carousel-next');
-      const dotsContainer = carousel.querySelector('.carousel-dots');
-      let current = 0;
-      const total = slides.length;
-
-      // Create dots
-      slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 ' + (i === 0 ? 'bg-ink scale-110' : 'bg-gray-300 hover:bg-gray-400');
-        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-        dot.addEventListener('click', () => goTo(i));
-        dotsContainer.appendChild(dot);
-      });
-
-      function goTo(index) {
-        current = (index + total) % total;
-        track.style.transform = 'translateX(-' + (current * 100) + '%)';
-        dotsContainer.querySelectorAll('button').forEach((dot, i) => {
-          dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 ' + (i === current ? 'bg-ink scale-110' : 'bg-gray-300 hover:bg-gray-400');
-        });
-      }
-
-      prevBtn.addEventListener('click', () => goTo(current - 1));
-      nextBtn.addEventListener('click', () => goTo(current + 1));
-
-      // Touch / swipe support
-      let startX = 0;
-      let isDragging = false;
-      carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDragging = true; }, { passive: true });
-      carousel.addEventListener('touchend', e => {
-        if (!isDragging) return;
-        const diff = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? -1 : 1));
-        isDragging = false;
-      });
-
-      // Auto-advance every 5s
-      let autoplay = setInterval(() => goTo(current + 1), 5000);
-      carousel.addEventListener('mouseenter', () => clearInterval(autoplay));
-      carousel.addEventListener('mouseleave', () => { autoplay = setInterval(() => goTo(current + 1), 5000); });
-    });
-  </script>
-</body>
-</html>
+{% endblock %}
