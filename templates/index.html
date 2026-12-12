@@ -56,22 +56,37 @@
   <h2>Publications</h2>
   <div class="panel">
     {% for pub in publications %}
+    {# In-press papers get no BibTeX until they are published, except journal articles. #}
+    {% set has_bibtex = not pub.status or pub.bibtype == 'article' %}
     <article>
       <h3>{{ pub.title }}</h3>
       <p class="meta">{% for a in pub.authors %}{% if a == profile.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
-      <p class="meta"><em>{{ pub.venue }}</em>, {{ pub.year }}{% if pub.status %}. {{ pub.status }}{% endif %}{% if pub.doi %}. DOI: <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer">{{ pub.doi }}</a>{% endif %}</p>
+      <p class="meta"><em>{{ pub.venue }}</em>{% if pub.volume %}, vol. {{ pub.volume }}, no. {{ pub.number }}{% endif %}{% if pub.year %}, {{ pub.year }}{% endif %}{% if pub.status %}. {{ pub.status }}{% endif %}{% if pub.doi %}. {{ pub.doi_label or "DOI" }}: <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer">{{ pub.doi }}</a>{% endif %}</p>
       <p id="abs-{{ pub.key }}" class="abstract">{{ pub.abstract }}</p>
       <p class="buttons">
         {{ link_buttons(pub.links) }}
         <button type="button" class="text-button" data-expand aria-expanded="false" aria-controls="abs-{{ pub.key }}">Full abstract</button>
-        {% if not pub.status %}
+        {% if has_bibtex %}
         <button type="button" class="text-button" data-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>
         {% endif %}
       </p>
 
-      {# In-press papers get no BibTeX until they are published. #}
-      {% if not pub.status %}
+      {% if has_bibtex %}
       <div id="bib-{{ pub.key }}" class="bibtex" hidden>
+{% if pub.bibtype == 'article' %}
+{# No doi field here: the only DOI so far belongs to the preprint. #}
+<pre id="bib-text-{{ pub.key }}">@article{ {{- pub.key }},
+  title   = { {{- pub.title -}} },
+  author  = { {{- pub.authors | join(' and ') -}} },
+  journal = { {{- pub.venue -}} },
+  volume  = { {{- pub.volume -}} },
+  number  = { {{- pub.number -}} }
+  {%- if pub.year %},
+  year    = { {{- pub.year -}} }{% endif %}
+  {%- if pub.status %},
+  note    = { {{- pub.status -}} }{% endif %}
+}</pre>
+{% else %}
 <pre id="bib-text-{{ pub.key }}">@misc{ {{- pub.key }},
   title  = { {{- pub.title -}} },
   author = { {{- pub.authors | join(' and ') -}} },
@@ -79,6 +94,7 @@
   note   = { {{- pub.venue -}} },
   doi    = { {{- pub.doi -}} }
 }</pre>
+{% endif %}
         <button type="button" class="text-button" data-copy-from="bib-text-{{ pub.key }}">Copy</button>
       </div>
       {% endif %}
@@ -134,6 +150,7 @@
       </ul>
       <p class="meta">{{ p.stack | join(', ') }}</p>
       <p class="buttons">{{ link_buttons(p.links) }}</p>
+      {% if p.images %}
       <div class="gallery" data-gallery>
         <div class="slides" style="--ratio: {{ p.images[0].width }} / {{ p.images[0].height }}" tabindex="0" role="group" aria-label="{{ p.title }} images">
           {% for img in p.images %}
@@ -146,6 +163,7 @@
           <button type="button" class="btn" data-step="1">Next</button>
         </p>
       </div>
+      {% endif %}
     </article>
     {% endfor %}
 

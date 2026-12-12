@@ -7,7 +7,7 @@ one new dict in the right list.
 PROFILE = {
     "name": "Sangam Parajuli",
     "role": "Computer Engineer",
-    "credential": "Nepal Engineering Association Licensed Computer Engineer",
+    "credential": "Nepal Engineering Council Licensed Computer Engineer",
     "location": "Kathmandu, Nepal",
     "email": "sangamparajuli99@gmail.com",
     "bio": [
@@ -35,7 +35,7 @@ PROFILE = {
         "Reasoning Models",
         "Efficient ML & Quantization",
     ],
-    "cv": "resume_v1.pdf",
+    "cv": "Sangam_Parajuli_Academic_CV.pdf",
     "photo": "images/profile_new.jpg",
     "photo_caption": "Me at 5000M",
     "last_updated": "December 2026",
@@ -53,10 +53,15 @@ PUBLICATIONS = [
         "key": "parajuli2026efficiency",
         "title": "Efficiency Over Scale: A Lightweight Approach to Nepali Automatic Speech Recognition",
         "authors": ["Sangam Parajuli", "Saurav Katwal", "Shaswot Poudyal", "Shreejay Shakya", "Bibek Gyawali"],
-        "venue": "Preprint, ResearchGate",
-        "year": 2026,
+        "venue": "International Journal on Engineering Technology",
+        "volume": 4,
+        "number": 1,
+        "bibtype": "article",
+        "year": None,  # add once the issue is out
         "area": "Speech Recognition",
+        "status": "In press",
         "doi": "10.13140/RG.2.2.33145.63849",
+        "doi_label": "Preprint DOI",
         "abstract": (
             "Nepali ASR has mostly relied on oversized multilingual models that struggle on everyday "
             "hardware. We fine-tune a compact 129M-parameter IndicConformer hybrid CTC/RNNT model for "
@@ -181,6 +186,21 @@ FEATURED_PROJECTS = [
         ],
     },
     {
+        "title": "NoveltyAxis",
+        "summary": "AI-powered research novelty assessment and verification platform.",
+        "results": [],
+        "points": [
+            "Assesses hypothesis novelty, identifies prior art and uncovers research gaps by retrieving literature from arXiv, OpenAlex, Semantic Scholar and Crossref, citing verbatim paper excerpts.",
+            "Automates manuscript review and verifies references by checking DOIs, author lists and retraction status.",
+            "Ships as a single Rust binary with an embedded Next.js frontend, asynchronous agents and PostgreSQL, as hosted SaaS or a local CLI.",
+        ],
+        "stack": ["Rust", "Next.js", "PostgreSQL"],
+        "links": [
+            {"label": "Live", "url": "https://noveltyaxis.com/"},
+        ],
+        "images": [],
+    },
+    {
         "title": "Graphical Content Recognition with Editable Charts",
         "summary": (
             "Turns static PDFs and images into editable documents while keeping the original layout: "
@@ -206,16 +226,6 @@ FEATURED_PROJECTS = [
 ]
 
 OTHER_PROJECTS = [
-    {
-        "title": "Sathi",
-        "kind": "Web app",
-        "summary": "A minimalist social network for family and friends: posts, photos and comments inside a trusted circle.",
-        "stack": ["Django", "SQLite", "Bootstrap"],
-        "links": [
-            {"label": "Live", "url": "https://justwriteit.onrender.com/"},
-            {"label": "Code", "url": "https://github.com/Sangameeee/Sathi"},
-        ],
-    },
     {
         "title": "CMMS",
         "kind": "Desktop app",
