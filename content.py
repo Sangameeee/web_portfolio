@@ -10,6 +10,19 @@ PROFILE = {
     "credential": "Nepal Engineering Association Licensed Computer Engineer",
     "location": "Kathmandu, Nepal",
     "email": "sangamparajuli99@gmail.com",
+    "bio": [
+        (
+            "I graduated in Computer Engineering from Thapathali Campus, Tribhuvan University, in 2026 and now work "
+            "there as a teaching assistant. I am looking for research-based graduate study in speech and efficient "
+            "machine learning."
+        ),
+        (
+            "My research covers speech recognition for low-resource languages (a 129M-parameter Nepali model that "
+            "runs on a CPU), tokenization for Nepali language models, and computer architecture (hiding DRAM refresh "
+            "stalls). I was also an AI research intern on the speech team at Wiseyak."
+        ),
+    ],
+    # Short version, shown when the site is shared as a link.
     "summary": (
         "I build speech and language systems that run efficiently on everyday hardware. "
         "My work spans automatic speech recognition for low-resource languages, model "

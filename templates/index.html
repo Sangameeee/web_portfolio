@@ -22,7 +22,9 @@
   </div>
 </section>
 
-<p>{{ profile.summary }}</p>
+{% for p in profile.bio %}
+<p>{{ p }}</p>
+{% endfor %}
 <p><strong>Research interests:</strong> {{ profile.interests | join(', ') }}.</p>
 
 {# ═══════════════ EDUCATION ═══════════════ #}
