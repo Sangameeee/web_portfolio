@@ -1,317 +1,156 @@
 {% extends "base.html" %}
-{% from "_icons.html" import icon, link_icon %}
+
+{# Links shown as plain text: [Paper] [Code] ... #}
+{% macro text_links(links) -%}
+{% for l in links %}<a href="{{ url_for('static', filename=l.url) if l.static else l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>{% endfor %}
+{%- endmacro %}
 
 {% block content %}
 
-{# ═══════════════ HERO / ABOUT ═══════════════ #}
-<section id="about" class="pt-28 sm:pt-36 pb-20">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
-      <div class="order-2 lg:order-1 text-center lg:text-left">
-        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
-          {% for key, link in profile.links.items() %}
-          <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline bg-white text-[13px] px-3.5 py-1.5">{{ icon(key, 'w-4 h-4') }} {{ link.label }}</a>
-          {% endfor %}
-          <a href="mailto:{{ profile.email }}" class="btn btn-outline bg-white text-[13px] px-3.5 py-1.5" title="{{ profile.email }}">{{ icon('email', 'w-4 h-4') }} Email</a>
-        </div>
-        <p class="eyebrow mb-5">Speech · Efficient ML · Computer Architecture</p>
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-4">{{ profile.name }}</h1>
-        <p class="text-lg sm:text-xl text-ink font-medium mb-2">{{ profile.role }}</p>
-        <p class="text-sm text-muted mb-7">
-          <span class="inline-block align-middle w-2 h-2 mr-2 -mt-0.5 rounded-full bg-emerald-500"></span>{{ profile.credential }}
-        </p>
-        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7 font-light">{{ profile.summary }}</p>
-
-        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-9">
-          {% for topic in profile.interests %}<span class="chip chip-accent">{{ topic }}</span>{% endfor %}
-        </div>
-
-        <div class="flex flex-wrap justify-center lg:justify-start gap-3">
-          <a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener" class="btn btn-solid text-sm px-5 py-2.5">View CV {{ icon('external', 'w-4 h-4') }}</a>
-          <a href="{{ url_for('static', filename=profile.cv) }}" download class="btn btn-outline p-2.5" aria-label="Download CV (PDF)" title="Download PDF">{{ icon('download', 'w-4 h-4') }}</a>
-          <a href="#publications" class="btn btn-outline text-sm px-5 py-2.5">Publications</a>
-          <a href="#contact" class="btn btn-outline text-sm px-5 py-2.5">Contact</a>
-        </div>
-
-      </div>
-
-      <div class="order-1 lg:order-2 flex justify-center">
-        <div class="photo w-44 h-44 sm:w-56 sm:h-56 lg:w-72 lg:h-72 border-4 border-white shadow-lg">
-          <img src="{{ url_for('static', filename=profile.photo) }}" alt="Portrait of {{ profile.name }}" class="w-full h-full object-cover">
-          <span class="photo-caption">{{ profile.photo_caption }}</span>
-        </div>
-      </div>
-    </div>
-
+{# ═══════════════ PROFILE ═══════════════ #}
+<section class="profile" aria-label="Profile">
+  <img src="{{ url_for('static', filename=profile.photo) }}" alt="Portrait of {{ profile.name }}" title="{{ profile.photo_caption }}" width="150" height="150">
+  <div>
+    <h1>{{ profile.name }}</h1>
+    <p>{{ profile.role }}</p>
+    <p class="meta">{{ profile.credential }}</p>
+    <p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+    <p class="links">
+      <a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener">CV</a>
+      {%- for link in profile.links.values() %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>{% endfor %}
+    </p>
   </div>
 </section>
 
-{# ═══════════════ EDUCATION & CERTIFICATIONS ═══════════════ #}
-<section id="education" class="section reveal">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12">
-    <div>
-      <header class="mb-8">
-        <p class="eyebrow mb-2">Background</p>
-        <h2 class="section-title">Education</h2>
-      </header>
-      {% for e in education %}
-      <article class="card p-6 sm:p-7">
-        <p class="text-sm text-subtle mb-2">{{ e.period }}</p>
-        <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug mb-1.5">{{ e.degree }}</h3>
-        <p class="text-[15px] text-muted leading-relaxed mb-3">{{ e.school }}</p>
-        <p class="text-sm text-subtle inline-flex items-center gap-1.5">{{ icon('pin', 'w-3.5 h-3.5') }}{{ e.location }}</p>
-      </article>
-      {% endfor %}
-      <p class="text-sm text-muted mt-5"><span class="inline-block align-middle w-2 h-2 mr-2 -mt-0.5 rounded-full bg-emerald-500"></span>{{ profile.credential }}</p>
-    </div>
+<p>{{ profile.summary }}</p>
+<p><strong>Research interests:</strong> {{ profile.interests | join(', ') }}.</p>
 
-    <div>
-      <header class="mb-8">
-        <p class="eyebrow mb-2">Courses</p>
-        <h2 class="section-title">Certifications</h2>
-      </header>
-      <ul class="card divide-y divide-border">
-        {% for c in certifications %}
-        <li>
-          <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-4 p-5 hover:bg-ivory transition-colors">
-            <span>
-              <span class="block text-[15px] font-medium leading-snug group-hover:underline underline-offset-2 decoration-border">{{ c.title }}</span>
-              <span class="block text-sm text-subtle mt-1">{{ c.issuer }}</span>
-            </span>
-            <span class="text-subtle mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">{{ icon('external', 'w-4 h-4') }}</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
+{# ═══════════════ EDUCATION ═══════════════ #}
+<section id="education">
+  <h2>Education</h2>
+  {% for e in education %}
+  <article>
+    <div class="row">
+      <h3>{{ e.school }}</h3>
+      <p class="meta">{{ e.period }}</p>
     </div>
-  </div>
+    <div class="row">
+      <p><em>{{ e.degree }}</em></p>
+      <p class="meta">{{ e.location }}</p>
+    </div>
+  </article>
+  {% endfor %}
 </section>
 
 {# ═══════════════ PUBLICATIONS ═══════════════ #}
-<section id="publications" class="section reveal">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <header class="mb-10">
-      <p class="eyebrow mb-2">Research</p>
-      <h2 class="section-title">Publications &amp; Preprints</h2>
-    </header>
+<section id="publications">
+  <h2>Publications &amp; Preprints</h2>
+  {% for pub in publications %}
+  <article>
+    <h3>{{ pub.title }}</h3>
+    <p>{% for a in pub.authors %}{% if a == profile.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p><em>{{ pub.venue }}</em>, {{ pub.year }}{% if pub.status %}. {{ pub.status }}{% endif %}{% if pub.doi %}. DOI: <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer">{{ pub.doi }}</a>{% endif %}</p>
+    <p class="links">
+      <button type="button" data-toggle aria-expanded="false" aria-controls="abs-{{ pub.key }}">Abstract</button>
+      {%- if not pub.status %}<button type="button" data-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>{% endif %}
+      {{- text_links(pub.links) }}
+    </p>
+    <p id="abs-{{ pub.key }}" class="panel" hidden>{{ pub.abstract }}</p>
 
-    <ol class="space-y-6">
-      {% for pub in publications %}
-      <li class="card card-hover p-6 sm:p-8">
-        <div class="grid md:grid-cols-[9rem_1fr] gap-x-6 gap-y-3">
-          <div class="flex md:flex-col items-center md:items-start gap-3 md:gap-2">
-            <span class="font-serif text-2xl font-semibold text-ink">{{ pub.year }}</span>
-            <span class="chip whitespace-nowrap">{{ pub.area }}</span>
-          </div>
-          <div>
-            <h3 class="font-serif text-xl sm:text-[22px] font-semibold leading-snug mb-2">{{ pub.title }}</h3>
-            <p class="text-sm text-muted mb-1">
-              {% for a in pub.authors %}{% if a == profile.name %}<strong class="text-ink font-semibold">{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
-            </p>
-            <p class="text-sm text-subtle italic mb-{{ '2' if pub.status else '4' }}">{{ pub.venue }}, {{ pub.year }}{% if pub.doi %} · DOI <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer" class="text-link not-italic font-mono text-[13px]">{{ pub.doi }}</a>{% endif %}</p>
-            {% if pub.status %}<p class="mb-4"><span class="chip chip-accent">{{ pub.status }}</span></p>{% endif %}
-            <p class="text-[15px] text-muted leading-relaxed {{ 'mb-5' if pub.links or not pub.status }}">{{ pub.abstract }}</p>
-
-            {# In-press papers get no links or BibTeX until they are published. #}
-            {% if pub.links or not pub.status %}
-            <div class="flex flex-wrap items-center gap-2">
-              {% for l in pub.links %}
-              <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn {{ 'btn-solid' if loop.first else 'btn-outline' }} text-xs px-3.5 py-1.5">{{ link_icon(l.label) }} {{ l.label }}</a>
-              {% endfor %}
-              {% if not pub.status %}
-              <button type="button" class="btn btn-outline text-xs px-3.5 py-1.5 no-print" data-bibtex-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>
-              {% endif %}
-            </div>
-            {% endif %}
-
-            {% if not pub.status %}
-            <div id="bib-{{ pub.key }}" class="bibtex">
-              <div>
-                <div class="relative mt-4">
-<pre id="bib-text-{{ pub.key }}" class="text-[12px] leading-relaxed bg-ivory border border-border rounded p-4 pr-20 overflow-x-auto font-mono text-muted">@misc{ {{- pub.key }},
+    {# In-press papers get no BibTeX until they are published. #}
+    {% if not pub.status %}
+    <div id="bib-{{ pub.key }}" class="panel" hidden>
+<pre id="bib-text-{{ pub.key }}">@misc{ {{- pub.key }},
   title  = { {{- pub.title -}} },
   author = { {{- pub.authors | join(' and ') -}} },
   year   = { {{- pub.year -}} },
   note   = { {{- pub.venue -}} },
   doi    = { {{- pub.doi -}} }
 }</pre>
-                  <button type="button" class="absolute top-2 right-2 btn btn-outline bg-white text-[11px] px-2.5 py-1" data-copy data-copy-from="bib-text-{{ pub.key }}">{{ icon('copy', 'w-3 h-3') }}<span data-label>Copy</span></button>
-                </div>
-              </div>
-            </div>
-            {% endif %}
-          </div>
-        </div>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
+      <button type="button" data-copy-from="bib-text-{{ pub.key }}">Copy</button>
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
 </section>
 
 {# ═══════════════ EXPERIENCE ═══════════════ #}
-<section id="experience" class="section reveal">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <header class="mb-10">
-      <p class="eyebrow mb-2">Teaching &amp; Industry</p>
-      <h2 class="section-title">Experience</h2>
-    </header>
-
-    <div class="space-y-6">
-    {% for job in experience %}
-    <article class="card p-6 sm:p-8 grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-4">
-      <div class="text-sm text-subtle space-y-1">
-        <p class="text-ink font-medium">{{ job.period }}</p>
-        <p class="inline-flex items-center gap-1.5">{{ icon('pin', 'w-3.5 h-3.5') }}{{ job.location }}</p>
-      </div>
-      <div>
-        <h3 class="font-serif text-xl sm:text-[22px] font-semibold leading-snug">{{ job.role }}</h3>
-        <p class="text-[15px] text-muted mb-4">{% if job.org_url %}<a href="{{ job.org_url }}" target="_blank" rel="noopener noreferrer" class="text-link">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</p>
-        <p class="text-[15px] text-muted leading-relaxed mb-4">{{ job.summary }}</p>
-        <ul class="space-y-2.5 mb-5">
-          {% for p in job.points %}
-          <li class="flex gap-3 text-[15px] text-muted leading-relaxed"><span class="mt-[9px] w-1.5 h-1.5 rounded-full bg-sage flex-shrink-0"></span><span>{{ p }}</span></li>
-          {% endfor %}
-        </ul>
-        <div class="flex flex-wrap items-center gap-2">
-          {% for t in job.tags %}<span class="chip">{{ t }}</span>{% endfor %}
-          {% if job.document %}
-          <a href="{{ url_for('static', filename=job.document.file) }}" target="_blank" rel="noopener" class="btn btn-outline text-xs px-3.5 py-1.5 sm:ml-auto">{{ job.document.label }} {{ icon('external', 'w-3 h-3') }}</a>
-          {% endif %}
-        </div>
-      </div>
-    </article>
-    {% endfor %}
+<section id="experience">
+  <h2>Teaching &amp; Industry Experience</h2>
+  {% for job in experience %}
+  <article>
+    <div class="row">
+      <h3>{% if job.org_url %}<a href="{{ job.org_url }}" target="_blank" rel="noopener noreferrer">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</h3>
+      <p class="meta">{{ job.period }}</p>
     </div>
-  </div>
+    <div class="row">
+      <p><em>{{ job.role }}</em></p>
+      <p class="meta">{{ job.location }}</p>
+    </div>
+    <p>{{ job.summary }}</p>
+    <ul>
+      {% for p in job.points %}
+      <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+    {% if job.document %}
+    <p class="links"><a href="{{ url_for('static', filename=job.document.file) }}" target="_blank" rel="noopener">{{ job.document.label }}</a></p>
+    {% endif %}
+  </article>
+  {% endfor %}
 </section>
 
 {# ═══════════════ PROJECTS ═══════════════ #}
-<section id="projects" class="section reveal">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <header class="mb-10">
-      <p class="eyebrow mb-2">Selected work</p>
-      <h2 class="section-title">Projects</h2>
-    </header>
-
-    <div class="space-y-8">
-      {% for p in featured_projects %}
-      <article class="card overflow-hidden grid lg:grid-cols-2">
-        <div class="p-6 sm:p-8 {% if loop.index is even %}lg:order-2{% endif %}">
-          <h3 class="font-serif text-xl sm:text-2xl font-semibold leading-snug mb-4">{{ p.title }}</h3>
-          <div class="flex flex-wrap gap-2 mb-5">
-            {% for l in p.links %}
-            <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-xs px-3.5 py-1.5">{{ link_icon(l.label) }} {{ l.label }}</a>
-            {% endfor %}
-          </div>
-          <p class="text-[15px] text-muted leading-relaxed mb-5">{{ p.summary }}</p>
-
-          {% if p.results %}
-          <dl class="grid grid-cols-2 gap-3 mb-5">
-            {% for r in p.results %}
-            <div class="bg-ivory border border-border rounded px-3 py-2.5">
-              <dd class="text-lg font-semibold tracking-tight">{{ r.value }}</dd>
-              <dt class="text-[12px] text-subtle leading-tight">{{ r.label }}</dt>
-            </div>
-            {% endfor %}
-          </dl>
-          {% endif %}
-
-          <ul class="space-y-2 mb-5">
-            {% for pt in p.points %}
-            <li class="flex gap-3 text-sm text-muted leading-relaxed"><span class="mt-[8px] w-1.5 h-1.5 rounded-full bg-sage flex-shrink-0"></span><span>{{ pt }}</span></li>
-            {% endfor %}
-          </ul>
-
-          <div class="flex flex-wrap gap-1.5">
-            {% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}
-          </div>
-        </div>
-
-        <div class="relative bg-cream border-t lg:border-t-0 {{ 'lg:border-r' if loop.index is even else 'lg:border-l' }} border-border flex flex-col justify-center" data-carousel>
-          <div class="overflow-hidden">
-            <div class="carousel-track flex">
-              {% for img in p.images %}
-              <div class="w-full flex-shrink-0 p-4 sm:p-6">
-                <img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" class="w-full h-64 sm:h-80 lg:h-[26rem] object-contain" loading="lazy">
-              </div>
-              {% endfor %}
-            </div>
-          </div>
-          {% if p.images|length > 1 %}
-          <button class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-border shadow-sm flex items-center justify-center" aria-label="Previous image">{{ icon('chev-left', 'w-4 h-4') }}</button>
-          <button class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-border shadow-sm flex items-center justify-center" aria-label="Next image">{{ icon('chev-right', 'w-4 h-4') }}</button>
-          {% endif %}
-          <div class="carousel-dots flex justify-center items-center gap-1.5 pb-4"></div>
-        </div>
-      </article>
+<section id="projects">
+  <h2>Projects</h2>
+  {% for p in featured_projects %}
+  <article>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.summary }}</p>
+    <ul>
+      {% for pt in p.points %}
+      <li>{{ pt }}</li>
+      {% endfor %}
+      {% if p.results %}
+      <li>Results: {% for r in p.results %}{{ r.value }} {{ r.label }}{% if not loop.last %}; {% endif %}{% endfor %}.</li>
+      {% endif %}
+    </ul>
+    <p class="meta">{{ p.stack | join(', ') }}</p>
+    <p class="links">{{ text_links(p.links) }}</p>
+    <div class="figures">
+      {% for img in p.images %}
+      <a href="{{ url_for('static', filename=img.file) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" loading="lazy"></a>
       {% endfor %}
     </div>
+  </article>
+  {% endfor %}
 
-    <h3 class="font-serif text-xl font-semibold mt-16 mb-6">Other projects</h3>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {% for p in other_projects %}
-      <article class="card card-hover p-6 flex flex-col">
-        <p class="eyebrow !text-subtle !tracking-[0.15em] mb-2">{{ p.kind }}</p>
-        <h4 class="font-serif text-lg font-semibold mb-2">{{ p.title }}</h4>
-        <div class="flex flex-wrap gap-4 text-sm mb-3">
-          {% for l in p.links %}
-          <a href="{{ url_for('static', filename=l.url) if l.static else l.url }}" target="_blank" rel="noopener noreferrer" class="text-link inline-flex items-center gap-1.5 text-ink">{{ link_icon(l.label) }} {{ l.label }}</a>
-          {% endfor %}
-        </div>
-        <p class="text-sm text-muted leading-relaxed mb-4 flex-1">{{ p.summary }}</p>
-        <div class="flex flex-wrap gap-1.5">{% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}</div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
+  {% for p in other_projects %}
+  <article>
+    <h3>{{ p.title }} <span class="meta">({{ p.kind }})</span></h3>
+    <p>{{ p.summary }}</p>
+    <p class="meta">{{ p.stack | join(', ') }}</p>
+    <p class="links">{{ text_links(p.links) }}</p>
+  </article>
+  {% endfor %}
 </section>
 
 {# ═══════════════ SKILLS ═══════════════ #}
-<section id="skills" class="section reveal">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <header class="mb-10">
-      <p class="eyebrow mb-2">Toolkit</p>
-      <h2 class="section-title">Skills</h2>
-    </header>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {% for g in skills %}
-      <div class="card p-6">
-        <h3 class="text-sm font-semibold tracking-wide uppercase text-ink mb-4" style="font-family: Inter, sans-serif">{{ g.group }}</h3>
-        <div class="flex flex-wrap gap-2">{% for s in g['items'] %}<span class="chip">{{ s }}</span>{% endfor %}</div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
+<section id="skills">
+  <h2>Skills</h2>
+  {% for g in skills %}
+  <p><strong>{{ g.group }}:</strong> {{ g['items'] | join(', ') }}</p>
+  {% endfor %}
 </section>
 
-{# ═══════════════ CONTACT ═══════════════ #}
-<section id="contact" class="section reveal">
-  <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
-    <p class="eyebrow mb-2">Contact</p>
-    <h2 class="section-title mb-4">Get in touch</h2>
-    <p class="text-muted text-base sm:text-lg leading-relaxed font-light mb-10 max-w-xl mx-auto">
-      I'm happy to talk about research collaborations, engineering roles, or speech and language technology.
-    </p>
-
-    <div class="card p-6 sm:p-8 mb-6">
-      <a href="mailto:{{ profile.email }}" class="font-serif text-xl sm:text-2xl font-semibold text-link break-all">{{ profile.email }}</a>
-      <div class="flex flex-wrap justify-center gap-3 mt-6">
-        <a href="mailto:{{ profile.email }}" class="btn btn-solid text-sm px-5 py-2.5">{{ icon('email', 'w-4 h-4') }} Email me</a>
-        <button type="button" class="btn btn-outline text-sm px-5 py-2.5" data-copy="{{ profile.email }}">{{ icon('copy', 'w-4 h-4') }}<span data-label>Copy address</span></button>
-        <a href="{{ url_for('contact_page') }}" class="btn btn-outline text-sm px-5 py-2.5">Send a message {{ icon('arrow', 'w-4 h-4') }}</a>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {% for key, link in profile.links.items() %}
-      <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="card card-hover p-4 flex flex-col items-center gap-2 text-sm">
-        <span class="text-subtle">{{ icon(key, 'w-5 h-5') }}</span>
-        <span class="font-medium">{{ link.label }}</span>
-      </a>
-      {% endfor %}
-    </div>
-    <p class="text-sm text-subtle mt-8 inline-flex items-center gap-1.5">{{ icon('pin', 'w-3.5 h-3.5') }}{{ profile.location }}</p>
-  </div>
+{# ═══════════════ CERTIFICATIONS ═══════════════ #}
+<section id="certifications">
+  <h2>Certifications</h2>
+  <ul>
+    {% for c in certifications %}
+    <li><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">{{ c.title }}</a>, {{ c.issuer }}</li>
+    {% endfor %}
+  </ul>
 </section>
 
 {% endblock %}
