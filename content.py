@@ -123,7 +123,7 @@ EXPERIENCE = [
         "points": [
             "Lecture on the fundamentals of digital sound and speech, images, video and animation.",
             "Take students through data compression, from entropy coding and the discrete cosine transform (DCT) to the JPEG and MPEG standards.",
-            "Run interactive lab sessions and help students through the work.",
+            "Run interactive lab sessions and guide students through the hands-on lab exercises.",
         ],
         "tags": [],
     },
