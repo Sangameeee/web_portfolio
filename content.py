@@ -19,7 +19,8 @@ PROFILE = {
         (
             "My research covers speech recognition for low-resource languages (a 129M-parameter Nepali model that "
             "runs on a CPU), tokenization for Nepali language models, and computer architecture (hiding DRAM refresh "
-            "stalls). I was also an AI research intern on the speech team at Wiseyak."
+            "stalls). I am also interested in large language models and reasoning models. Before teaching, I was an "
+            "AI research intern on the speech team at Wiseyak."
         ),
     ],
     # Short version, shown when the site is shared as a link.
