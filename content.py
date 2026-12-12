@@ -165,7 +165,7 @@ FEATURED_PROJECTS = [
             {"value": "11.51%", "label": "CER, FLEURS (Nepali)"},
             {"value": "31.40%", "label": "WER, FLEURS (Nepali)"},
             {"value": "0.930", "label": "BERTScore-F1 with RAG"},
-            {"value": "134 MB", "label": "quantized ASR, from 493 MB"},
+            {"value": "134 MB", "label": "quantized ASR, from 470 MB"},
         ],
         "points": [
             "Fine-tuned Conformer ASR for both languages; the Nepali model beats every Whisper variant with fewer parameters.",
