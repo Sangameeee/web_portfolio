@@ -18,6 +18,8 @@ PROFILE = {
     "interests": [
         "Speech Recognition (ASR)",
         "Low-Resource NLP",
+        "Large Language Models (LLMs)",
+        "Reasoning Models",
         "Efficient ML & Quantization",
         "Computer Architecture",
         "Computer Vision",
