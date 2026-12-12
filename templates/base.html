@@ -10,29 +10,33 @@
   <meta property="og:type" content="profile">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css', v=asset_version) }}">
 </head>
 <body>
   {% set nav = [('education', 'Education'), ('publications', 'Publications'), ('experience', 'Experience'), ('projects', 'Projects'), ('skills', 'Skills'), ('certifications', 'Certifications')] %}
 
   <header class="site-nav">
-    <nav class="wrap" aria-label="Sections">
-      <a href="#top">Home</a>
-      {% for id, label in nav %}
-      <a href="#{{ id }}">{{ label }}</a>
-      {% endfor %}
-      <a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener">CV</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="#top">{{ profile.name }}</a>
+      <nav id="menu" aria-label="Sections">
+        {% for id, label in nav %}
+        <a href="#{{ id }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
   </header>
 
   <main id="top" class="wrap">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="wrap site-footer">
-    <p>Contact: <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
-    <p>&copy; {{ current_year }} {{ profile.name }} · {{ profile.location }} · Updated {{ profile.last_updated }}</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+      <p>&copy; {{ current_year }} {{ profile.name }} · {{ profile.location }} · Updated {{ profile.last_updated }}</p>
+    </div>
   </footer>
 
   <script src="{{ url_for('static', filename='js/site.js', v=asset_version) }}" defer></script>
