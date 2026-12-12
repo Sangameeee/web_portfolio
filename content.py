@@ -209,15 +209,6 @@ OTHER_PROJECTS = [
             {"label": "Code", "url": "https://github.com/Sangameeee/cmmsMini"},
         ],
     },
-    {
-        "title": "Farty Rocket",
-        "kind": "Game",
-        "summary": "A side-scrolling arcade game with 2D physics and collision detection, built in Unity.",
-        "stack": ["C#", "Unity"],
-        "links": [
-            {"label": "Gameplay video", "url": "videos/videotoput.mp4", "static": True},
-        ],
-    },
 ]
 
 EDUCATION = [
