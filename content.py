@@ -117,13 +117,13 @@ EXPERIENCE = [
         "period": "Dec 2026 – Present",
         "location": "Kathmandu, Nepal",
         "summary": (
-            "Teach lectures and run lab sessions for Multimedia System, an 8th-semester elective for "
-            "Electronics, Communication and Information Engineering undergraduates."
+            "Teach Multimedia System, an 8th-semester elective for undergraduates in Electronics, "
+            "Communication and Information Engineering."
         ),
         "points": [
-            "Teach data compression from entropy coding and the discrete cosine transform (DCT) through the JPEG and MPEG standards.",
-            "Cover the fundamentals of digital sound and speech, images, video, and animation.",
-            "Guide students through hands-on lab exercises.",
+            "Lecture on the fundamentals of digital sound and speech, images, video and animation.",
+            "Take students through data compression, from entropy coding and the discrete cosine transform (DCT) to the JPEG and MPEG standards.",
+            "Run interactive lab sessions and help students through the work.",
         ],
         "tags": [],
     },
