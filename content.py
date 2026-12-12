@@ -44,6 +44,7 @@ PROFILE = {
         "linkedin": {"label": "LinkedIn", "handle": "/in/sangamparajuli", "url": "https://www.linkedin.com/in/sangamparajuli"},
         "huggingface": {"label": "Hugging Face", "handle": "gam30", "url": "https://huggingface.co/gam30"},
         "researchgate": {"label": "ResearchGate", "handle": "Sangam Parajuli", "url": "https://www.researchgate.net/profile/Sangam-Parajuli-2"},
+        "orcid": {"label": "ORCID", "handle": "0009-0009-5429-5522", "url": "https://orcid.org/0009-0009-5429-5522"},
     },
 }
 
