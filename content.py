@@ -13,8 +13,7 @@ PROFILE = {
     "bio": [
         (
             "I graduated in Computer Engineering from Thapathali Campus, Tribhuvan University, in 2026 and now work "
-            "there as a teaching assistant. I am looking for research-based graduate study in speech and efficient "
-            "machine learning."
+            "there as a teaching assistant."
         ),
         (
             "My research covers speech recognition for low-resource languages (a 129M-parameter Nepali model that "
@@ -35,8 +34,6 @@ PROFILE = {
         "Large Language Models (LLMs)",
         "Reasoning Models",
         "Efficient ML & Quantization",
-        "Computer Architecture",
-        "Computer Vision",
     ],
     "cv": "resume_v1.pdf",
     "photo": "images/profile_new.jpg",
