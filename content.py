@@ -99,6 +99,22 @@ PUBLICATIONS = [
 
 EXPERIENCE = [
     {
+        "role": "Teaching Assistant, Multimedia System (CT 785 03)",
+        "org": "Thapathali Campus, Institute of Engineering, Tribhuvan University",
+        "period": "Dec 2026 – Present",
+        "location": "Kathmandu, Nepal",
+        "summary": (
+            "Teach lectures and run lab sessions for Multimedia System, an 8th-semester elective for "
+            "Electronics, Communication and Information Engineering undergraduates."
+        ),
+        "points": [
+            "Teach data compression from entropy coding and the discrete cosine transform (DCT) through the JPEG and MPEG standards.",
+            "Cover the fundamentals of digital sound and speech, images, video, and animation.",
+            "Guide students through hands-on lab exercises.",
+        ],
+        "tags": [],
+    },
+    {
         "role": "AI Research Intern, Speech Team",
         "org": "Wiseyak",
         "org_url": "https://wiseyak.com/",

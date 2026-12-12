@@ -152,10 +152,11 @@
 <section id="experience" class="section reveal">
   <div class="max-w-6xl mx-auto px-5 sm:px-8">
     <header class="mb-10">
-      <p class="eyebrow mb-2">Industry</p>
+      <p class="eyebrow mb-2">Teaching &amp; Industry</p>
       <h2 class="section-title">Experience</h2>
     </header>
 
+    <div class="space-y-6">
     {% for job in experience %}
     <article class="card p-6 sm:p-8 grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-4">
       <div class="text-sm text-subtle space-y-1">
@@ -164,7 +165,7 @@
       </div>
       <div>
         <h3 class="font-serif text-xl sm:text-[22px] font-semibold leading-snug">{{ job.role }}</h3>
-        <p class="text-[15px] text-muted mb-4"><a href="{{ job.org_url }}" target="_blank" rel="noopener noreferrer" class="text-link">{{ job.org }}</a></p>
+        <p class="text-[15px] text-muted mb-4">{% if job.org_url %}<a href="{{ job.org_url }}" target="_blank" rel="noopener noreferrer" class="text-link">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</p>
         <p class="text-[15px] text-muted leading-relaxed mb-4">{{ job.summary }}</p>
         <ul class="space-y-2.5 mb-5">
           {% for p in job.points %}
@@ -180,6 +181,7 @@
       </div>
     </article>
     {% endfor %}
+    </div>
   </div>
 </section>
 
