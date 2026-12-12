@@ -6,7 +6,7 @@ one new dict in the right list.
 
 PROFILE = {
     "name": "Sangam Parajuli",
-    "role": "AI Researcher & Computer Engineer",
+    "role": "Computer Engineer",
     "credential": "Nepal Engineering Association Licensed Computer Engineer",
     "location": "Kathmandu, Nepal",
     "email": "sangamparajuli99@gmail.com",

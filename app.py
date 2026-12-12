@@ -5,6 +5,7 @@ from wtforms.validators import DataRequired, Email
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 import os
+import secrets
 from datetime import date
 from dotenv import load_dotenv
 import content
@@ -23,7 +24,14 @@ class LoginForm(FlaskForm):
 
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = os.getenv('FLASK_SECRET_KEY', 'dontbelikethat')
+
+# These values were once public in this repo, so they are never accepted.
+def private_env(name, public_value):
+    value = os.getenv(name)
+    return None if value == public_value else value
+
+# Without a private key, use a random one: sessions then end whenever the app restarts.
+app.secret_key = private_env('FLASK_SECRET_KEY', 'dontbelikethat') or secrets.token_hex(32)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URI', 'sqlite:///user-message.db')
 
@@ -40,10 +48,13 @@ class Message(db.Model):
 
 with app.app_context():
     db.create_all()
-# Admin credentials
-ADMIN_USERNAME = os.getenv('ADMIN_USERNAME', 'admin')
-ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD', 'admin')
-ADMIN_PASSWORD_HASH = bcrypt.generate_password_hash(ADMIN_PASSWORD).decode('utf-8')
+# Admin credentials. Admin login is disabled until both are set in the environment.
+ADMIN_USERNAME = os.getenv('ADMIN_USERNAME')
+ADMIN_PASSWORD = private_env('ADMIN_PASSWORD', 'admin')
+ADMIN_ENABLED = bool(ADMIN_USERNAME and ADMIN_PASSWORD)
+ADMIN_PASSWORD_HASH = bcrypt.generate_password_hash(ADMIN_PASSWORD).decode('utf-8') if ADMIN_ENABLED else None
+if not ADMIN_ENABLED:
+    app.logger.warning('Admin login is disabled: set ADMIN_USERNAME and a private ADMIN_PASSWORD.')
 
 
 @app.context_processor
@@ -88,7 +99,7 @@ def login():
     if form.validate_on_submit():
         username = form.username.data
         password = form.password.data
-        if username == ADMIN_USERNAME and bcrypt.check_password_hash(ADMIN_PASSWORD_HASH, password):
+        if ADMIN_ENABLED and username == ADMIN_USERNAME and bcrypt.check_password_hash(ADMIN_PASSWORD_HASH, password):
             session['admin_logged_in'] = True
             return redirect(url_for('admin_page'))
         else:
