@@ -28,6 +28,21 @@
     });
   });
 
+  /* Light theme by default; a visitor's choice is remembered */
+  const root = document.documentElement;
+  const themeButton = document.querySelector('.theme-button');
+  const labelThemeButton = () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    themeButton.setAttribute('aria-label', `Switch to ${next} theme`);
+  };
+  themeButton.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    labelThemeButton();
+    try { localStorage.setItem('theme', next); } catch (_) { /* storage blocked: applies to this visit only */ }
+  });
+  labelThemeButton();
+
   /* Small-screen menu */
   const menuButton = document.querySelector('.menu-button');
   const menu = document.getElementById('menu');
@@ -37,6 +52,14 @@
   };
   menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.addEventListener('click', () => setMenu(false));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.site-nav')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.classList.contains('open')) return;
+    setMenu(false);
+    menuButton.focus();
+  });
 
   /* Project image sliders */
   document.querySelectorAll('[data-gallery]').forEach((gallery) => {
