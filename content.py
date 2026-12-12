@@ -156,13 +156,13 @@ FEATURED_PROJECTS = [
             "TTS are separate components that can be trained and swapped independently."
         ),
         "results": [
-            {"value": "6.14%", "label": "WER, LibriSpeech (EN)"},
-            {"value": "31.40%", "label": "WER, FLEURS (NE)"},
+            {"value": "11.51%", "label": "CER, FLEURS (Nepali)"},
+            {"value": "31.40%", "label": "WER, FLEURS (Nepali)"},
             {"value": "0.930", "label": "BERTScore-F1 with RAG"},
             {"value": "134 MB", "label": "quantized ASR, from 493 MB"},
         ],
         "points": [
-            "Fine-tuned Conformer ASR for both languages; the Nepali model (11.51% CER) beats every Whisper variant with fewer parameters.",
+            "Fine-tuned Conformer ASR for both languages; the Nepali model beats every Whisper variant with fewer parameters.",
             "Trained a decoder-only GPT-2-style language model with FAISS-backed retrieval over recent Nepali news to reduce hallucination (ROUGE-L 0.586).",
             "Exported to ONNX with INT8 dynamic quantization for a 71.5% size reduction at negligible accuracy cost.",
         ],
@@ -170,6 +170,8 @@ FEATURED_PROJECTS = [
         "links": [
             {"label": "Code", "url": "https://github.com/Sangameeee/Nepali-audio-to-audio-pipeline"},
             {"label": "Model", "url": "https://huggingface.co/gam30/nepali-automatic-speech-recognition"},
+            {"label": "Dataset", "url": "https://huggingface.co/datasets/gam30/Nepali-asr-train-val"},
+            {"label": "Noisy benchmark", "url": "https://huggingface.co/datasets/gam30/nepali-asr-test-set-all-noisy"},
             {"label": "Report", "url": "https://www.researchgate.net/publication/405475700_Dual_Transformer_Pipeline_with_Conformer-Based_Speech_Recognition_for_nepali_language_and_Decoder-Only_Language_Modeling"},
         ],
         "images": [
