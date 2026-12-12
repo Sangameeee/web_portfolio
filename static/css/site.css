@@ -66,8 +66,8 @@ button:hover { text-decoration: underline; text-underline-offset: 3px; }
 pre { margin: 0 0 0.25rem; overflow-x: auto; font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
 
 /* ── Project figures ── */
-.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
-.figures img { display: block; width: 100%; height: 7rem; padding: 0.25rem; border: 1px solid var(--rule); object-fit: contain; }
+.figures a { display: block; margin-top: 1rem; }
+.figures img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--rule); }
 
 /* ── Contact form ── */
 form { margin-top: 1.5rem; }
@@ -89,7 +89,6 @@ input[type=submit] { padding: 0.5rem 1.25rem; border: 1px solid var(--ink); back
   .profile { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .profile img { width: 120px; height: 120px; }
   .row { flex-direction: column; gap: 0; }
-  .figures { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

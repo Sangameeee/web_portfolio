@@ -49,7 +49,9 @@ ADMIN_PASSWORD_HASH = bcrypt.generate_password_hash(ADMIN_PASSWORD).decode('utf-
 @app.context_processor
 def inject_profile():
     # Shared by every page: one place for name, email and links.
-    return {"profile": content.PROFILE, "current_year": date.today().year}
+    # css_version changes with the stylesheet, so browsers don't reuse a stale cached copy.
+    css_version = int(os.path.getmtime(os.path.join(app.static_folder, "css/site.css")))
+    return {"profile": content.PROFILE, "current_year": date.today().year, "css_version": css_version}
 
 
 @app.route('/')

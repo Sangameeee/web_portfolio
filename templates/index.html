@@ -119,7 +119,7 @@
     <p class="links">{{ text_links(p.links) }}</p>
     <div class="figures">
       {% for img in p.images %}
-      <a href="{{ url_for('static', filename=img.file) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" loading="lazy"></a>
+      <a href="{{ url_for('static', filename=img.file) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"></a>
       {% endfor %}
     </div>
   </article>

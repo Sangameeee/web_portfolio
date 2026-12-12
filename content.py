@@ -160,8 +160,8 @@ FEATURED_PROJECTS = [
             {"label": "Report", "url": "https://www.researchgate.net/publication/405475700_Dual_Transformer_Pipeline_with_Conformer-Based_Speech_Recognition_for_nepali_language_and_Decoder-Only_Language_Modeling"},
         ],
         "images": [
-            {"file": "images/audio_1.png", "alt": "Speech pipeline interface"},
-            {"file": "images/audio_2.png", "alt": "Speech pipeline results"},
+            {"file": "images/audio_1.png", "alt": "Speech pipeline interface", "width": 1184, "height": 681},
+            {"file": "images/audio_2.png", "alt": "Speech pipeline results", "width": 824, "height": 474},
         ],
     },
     {
@@ -181,10 +181,10 @@ FEATURED_PROJECTS = [
             {"label": "Code", "url": "https://github.com/Sangameeee/Graphical-Content-Recognition-with-Editable-Charts-and-Layout-Retention"},
         ],
         "images": [
-            {"file": "images/ML/1.png", "alt": "Layout detection example 1"},
-            {"file": "images/ML/2.png", "alt": "Layout detection example 2"},
-            {"file": "images/ML/3.png", "alt": "Layout detection example 3"},
-            {"file": "images/ML/4.png", "alt": "Layout detection example 4"},
+            {"file": "images/ML/1.png", "alt": "Layout detection example 1", "width": 1236, "height": 864},
+            {"file": "images/ML/2.png", "alt": "Layout detection example 2", "width": 961, "height": 452},
+            {"file": "images/ML/3.png", "alt": "Layout detection example 3", "width": 947, "height": 380},
+            {"file": "images/ML/4.png", "alt": "Layout detection example 4", "width": 491, "height": 722},
         ],
     },
 ]
