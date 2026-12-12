@@ -58,8 +58,7 @@ li::marker { color: var(--muted); }
 
 /* ── Inline links and toggles, separated by a middle dot ── */
 .links > * + *::before { content: '·'; display: inline-block; margin: 0 0.5rem; color: var(--muted); }
-button, input[type=submit] { font: inherit; cursor: pointer; }
-button { padding: 0; border: 0; background: none; color: var(--link); }
+button { font: inherit; cursor: pointer; padding: 0; border: 0; background: none; color: var(--link); }
 button:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Abstracts show two lines until expanded. */
@@ -72,15 +71,6 @@ pre { margin: 0 0 0.25rem; overflow-x: auto; font: 0.8rem/1.6 ui-monospace, Menl
 /* ── Project figures ── */
 .figures a { display: block; margin-top: 1rem; }
 .figures img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--rule); }
-
-/* ── Contact form ── */
-form { margin-top: 1.5rem; }
-.field { margin-bottom: 1.125rem; }
-.field label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
-.field input, .field textarea { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #8c8c8c; background: #fff; color: inherit; font: inherit; }
-.error, .flash.error { color: #a32020; }
-.flash.success { color: var(--link); }
-input[type=submit] { padding: 0.5rem 1.25rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; }
 
 .site-footer { margin-top: 3.5rem; padding-bottom: 2.5rem; font-size: 0.95rem; color: var(--muted); }
 .site-footer p { margin-bottom: 0.25rem; }
