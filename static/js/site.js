@@ -1,5 +1,14 @@
 (() => {
-  /* Abstract and BibTeX toggles */
+  /* Abstracts: two-line preview or full text */
+  document.querySelectorAll('[data-expand]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Shorter abstract' : 'Full abstract';
+    });
+  });
+
+  /* BibTeX toggles */
   document.querySelectorAll('[data-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const panel = document.getElementById(btn.getAttribute('aria-controls'));

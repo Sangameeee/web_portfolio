@@ -60,9 +60,9 @@ if not ADMIN_ENABLED:
 @app.context_processor
 def inject_profile():
     # Shared by every page: one place for name, email and links.
-    # css_version changes with the stylesheet, so browsers don't reuse a stale cached copy.
-    css_version = int(os.path.getmtime(os.path.join(app.static_folder, "css/site.css")))
-    return {"profile": content.PROFILE, "current_year": date.today().year, "css_version": css_version}
+    # asset_version changes with the CSS and JS, so browsers don't reuse stale cached copies.
+    asset_version = int(max(os.path.getmtime(os.path.join(app.static_folder, f)) for f in ("css/site.css", "js/site.js")))
+    return {"profile": content.PROFILE, "current_year": date.today().year, "asset_version": asset_version}
 
 
 @app.route('/')

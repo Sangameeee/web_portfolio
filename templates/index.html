@@ -50,12 +50,12 @@
     <h3>{{ pub.title }}</h3>
     <p>{% for a in pub.authors %}{% if a == profile.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
     <p><em>{{ pub.venue }}</em>, {{ pub.year }}{% if pub.status %}. {{ pub.status }}{% endif %}{% if pub.doi %}. DOI: <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer">{{ pub.doi }}</a>{% endif %}</p>
+    <p id="abs-{{ pub.key }}" class="abstract">{{ pub.abstract }}</p>
     <p class="links">
-      <button type="button" data-toggle aria-expanded="false" aria-controls="abs-{{ pub.key }}">Abstract</button>
+      <button type="button" data-expand aria-expanded="false" aria-controls="abs-{{ pub.key }}">Full abstract</button>
       {%- if not pub.status %}<button type="button" data-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>{% endif %}
       {{- text_links(pub.links) }}
     </p>
-    <p id="abs-{{ pub.key }}" class="panel" hidden>{{ pub.abstract }}</p>
 
     {# In-press papers get no BibTeX until they are published. #}
     {% if not pub.status %}
@@ -76,7 +76,7 @@
 
 {# ═══════════════ EXPERIENCE ═══════════════ #}
 <section id="experience">
-  <h2>Teaching &amp; Industry Experience</h2>
+  <h2>Experience</h2>
   {% for job in experience %}
   <article>
     <div class="row">
