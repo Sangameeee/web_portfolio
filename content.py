@@ -112,7 +112,7 @@ SUBMISSIONS = [
     {
         "key": "katwal2026racing",
         "title": "Racing Versus Routing for Hiding DRAM Refresh Stalls with Cross-Channel Replicas",
-        "authors": ["Saurav Katwal", "Sangam Parajuli", "Sudin Shrestha", "Bibek Gyawali"],
+        "authors": ["Saurav Katwal", "Bibek Gyawali", "Sangam Parajuli", "Sudin Shrestha"],
         "venue": "Manuscript",
         "year": 2026,
         "status": "Submitted to a journal",
