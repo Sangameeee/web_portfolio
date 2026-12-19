@@ -20,6 +20,7 @@ def home():
     return render_template(
         'index.html',
         publications=content.PUBLICATIONS,
+        submissions=content.SUBMISSIONS,
         experience=content.EXPERIENCE,
         featured_projects=content.FEATURED_PROJECTS,
         other_projects=content.OTHER_PROJECTS,

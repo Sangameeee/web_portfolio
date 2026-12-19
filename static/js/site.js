@@ -1,14 +1,5 @@
 (() => {
-  /* Abstracts: two-line preview or full text */
-  document.querySelectorAll('[data-expand]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const open = document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Shorter abstract' : 'Full abstract';
-    });
-  });
-
-  /* BibTeX toggles */
+  /* Abstract and BibTeX toggles */
   document.querySelectorAll('[data-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const panel = document.getElementById(btn.getAttribute('aria-controls'));
@@ -59,24 +50,5 @@
     if (e.key !== 'Escape' || !menu.classList.contains('open')) return;
     setMenu(false);
     menuButton.focus();
-  });
-
-  /* Project image sliders */
-  document.querySelectorAll('[data-gallery]').forEach((gallery) => {
-    const slides = gallery.querySelector('.slides');
-    const total = slides.children.length;
-    const buttons = gallery.querySelectorAll('[data-step]');
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    const current = () => Math.round(slides.scrollLeft / slides.clientWidth);
-    const update = () => {
-      gallery.querySelector('[data-count]').textContent = `${current() + 1} of ${total}`;
-      buttons[0].disabled = current() === 0;
-      buttons[1].disabled = current() === total - 1;
-    };
-    buttons.forEach((btn) => btn.addEventListener('click', () => {
-      slides.scrollTo({ left: (current() + Number(btn.dataset.step)) * slides.clientWidth, behavior });
-    }));
-    slides.addEventListener('scroll', update, { passive: true });
-    update();
   });
 })();

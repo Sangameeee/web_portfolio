@@ -1,78 +1,62 @@
 {% extends "base.html" %}
 
-{% macro link_buttons(links) -%}
-{% for l in links %}<a class="btn" href="{{ url_for('static', filename=l.url) if l.static else l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>{% endfor %}
+{% macro link_list(links) -%}
+{% for l in links %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>{% endfor %}
 {%- endmacro %}
 
 {% block content %}
 
 {# ═══════════════ PROFILE ═══════════════ #}
 <section class="hero" aria-label="Profile">
-  <div>
-    <h1>{{ profile.name }}</h1>
-    <p class="role">{{ profile.role }}</p>
-    <p class="meta">{{ profile.credential }}</p>
-    {% for p in profile.bio %}
-    <p>{{ p }}</p>
-    {% endfor %}
-    <p class="buttons">
-      <a class="btn btn-solid" href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener">View CV</a>
-      <a class="btn" href="mailto:{{ profile.email }}">Email</a>
-      {% for link in profile.links.values() %}
-      <a class="btn" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+  <div class="intro">
+    <div>
+      <h1>{{ profile.name }}</h1>
+      <p class="meta">{{ profile.role }} · {{ profile.location }}<br>{{ profile.credential }}</p>
+    </div>
+    <div class="bio">
+      {% for p in profile.bio %}
+      <p>{{ p }}</p>
       {% endfor %}
-    </p>
+      <p><strong>Research interests:</strong> {{ profile.interests | join(', ') }}</p>
+      <p class="links">
+        <a href="{{ url_for('static', filename=profile.cv) }}" target="_blank" rel="noopener"><strong>CV</strong></a>
+        <a href="mailto:{{ profile.email }}">Email</a>
+        {% for link in profile.links.values() %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+        {% endfor %}
+      </p>
+    </div>
   </div>
-  <img src="{{ url_for('static', filename=profile.photo) }}" alt="Portrait of {{ profile.name }}" title="{{ profile.photo_caption }}" width="260" height="300">
+  <img src="{{ url_for('static', filename=profile.photo) }}" alt="Portrait of {{ profile.name }}" title="{{ profile.photo_caption }}" width="144" height="160">
 </section>
 
-<section class="section">
-  <h2>Research interests</h2>
-  <ul class="chips">
-    {% for topic in profile.interests %}
-    <li>{{ topic }}</li>
-    {% endfor %}
-  </ul>
-</section>
-
-{# ═══════════════ EDUCATION ═══════════════ #}
-<section id="education" class="section">
-  <h2>Education</h2>
-  <div class="panel">
-    {% for e in education %}
-    <article>
-      <div class="row">
-        <h3>{{ e.degree }}</h3>
-        <p class="meta">{{ e.period }}</p>
-      </div>
-      <p class="meta">{{ e.school }} · {{ e.location }}</p>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-{# ═══════════════ PUBLICATIONS ═══════════════ #}
-<section id="publications" class="section">
-  <h2>Publications</h2>
-  <div class="panel">
-    {% for pub in publications %}
-    {# In-press papers get no BibTeX until they are published, except journal articles. #}
+{# ═══════════════ PUBLICATIONS, SUBMISSIONS ═══════════════ #}
+{% for id, heading, papers in [('publications', 'Publications', publications), ('submissions', 'Submissions', submissions)] if papers %}
+<section id="{{ id }}" class="section">
+  <h2>{{ heading }}</h2>
+  <div>
+    {% for pub in papers %}
+    {# In-press and submitted papers get no BibTeX until they are published, except journal articles. #}
     {% set has_bibtex = not pub.status or pub.bibtype == 'article' %}
     <article>
       <h3>{{ pub.title }}</h3>
-      <p class="meta">{% for a in pub.authors %}{% if a == profile.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
-      <p class="meta"><em>{{ pub.venue }}</em>{% if pub.volume %}, vol. {{ pub.volume }}, no. {{ pub.number }}{% endif %}{% if pub.year %}, {{ pub.year }}{% endif %}{% if pub.status %}. {{ pub.status }}{% endif %}{% if pub.doi %}. {{ pub.doi_label or "DOI" }}: <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer">{{ pub.doi }}</a>{% endif %}</p>
-      <p id="abs-{{ pub.key }}" class="abstract">{{ pub.abstract }}</p>
-      <p class="buttons">
-        {{ link_buttons(pub.links) }}
-        <button type="button" class="text-button" data-expand aria-expanded="false" aria-controls="abs-{{ pub.key }}">Full abstract</button>
+      <p class="meta authors">{% for a in pub.authors %}{% if a == profile.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      <p class="meta"><em>{{ pub.venue }}</em>{% if pub.volume %}, vol. {{ pub.volume }}, no. {{ pub.number }}{% endif %}{% if pub.year %}, {{ pub.year }}{% endif %}{% if pub.status %}. {{ pub.status }}{% endif %}</p>
+      <p>{{ pub.summary }}</p>
+      <p class="links">
+        {{ link_list(pub.links) }}
+        {% if pub.doi %}
+        <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener noreferrer">{{ pub.doi_label or "DOI" }}</a>
+        {% endif %}
+        <button type="button" data-toggle aria-expanded="false" aria-controls="abs-{{ pub.key }}">Abstract</button>
         {% if has_bibtex %}
-        <button type="button" class="text-button" data-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>
+        <button type="button" data-toggle aria-expanded="false" aria-controls="bib-{{ pub.key }}">BibTeX</button>
         {% endif %}
       </p>
 
+      <p id="abs-{{ pub.key }}" class="reveal" hidden>{{ pub.abstract }}</p>
       {% if has_bibtex %}
-      <div id="bib-{{ pub.key }}" class="bibtex" hidden>
+      <div id="bib-{{ pub.key }}" class="reveal" hidden>
 {% if pub.bibtype == 'article' %}
 {# No doi field here: the only DOI so far belongs to the preprint. #}
 <pre id="bib-text-{{ pub.key }}">@article{ {{- pub.key }},
@@ -95,9 +79,26 @@
   doi    = { {{- pub.doi -}} }
 }</pre>
 {% endif %}
-        <button type="button" class="text-button" data-copy-from="bib-text-{{ pub.key }}">Copy</button>
+        <button type="button" class="copy" data-copy-from="bib-text-{{ pub.key }}">Copy</button>
       </div>
       {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{# ═══════════════ EDUCATION ═══════════════ #}
+<section id="education" class="section">
+  <h2>Education</h2>
+  <div>
+    {% for e in education %}
+    <article>
+      <div class="row">
+        <h3>{{ e.degree }}</h3>
+        <p class="meta">{{ e.period }}</p>
+      </div>
+      <p class="meta">{{ e.school }} · {{ e.location }}</p>
     </article>
     {% endfor %}
   </div>
@@ -106,7 +107,7 @@
 {# ═══════════════ EXPERIENCE ═══════════════ #}
 <section id="experience" class="section">
   <h2>Experience</h2>
-  <div class="panel">
+  <div>
     {% for job in experience %}
     <article>
       <div class="row">
@@ -121,7 +122,7 @@
         {% endfor %}
       </ul>
       {% if job.document %}
-      <p class="buttons"><a class="btn" href="{{ url_for('static', filename=job.document.file) }}" target="_blank" rel="noopener">{{ job.document.label }}</a></p>
+      <p class="links"><a href="{{ url_for('static', filename=job.document.file) }}" target="_blank" rel="noopener">{{ job.document.label }}</a></p>
       {% endif %}
     </article>
     {% endfor %}
@@ -131,51 +132,34 @@
 {# ═══════════════ PROJECTS ═══════════════ #}
 <section id="projects" class="section">
   <h2>Projects</h2>
-  <div class="panel">
-    {% for p in featured_projects %}
+  <div>
+    {% for p in featured_projects + other_projects %}
     <article>
       <h3>{{ p.title }}</h3>
       <p>{{ p.summary }}</p>
       {% if p.results %}
-      <dl class="results">
-        {% for r in p.results %}
-        <div><dt>{{ r.label }}</dt><dd>{{ r.value }}</dd></div>
-        {% endfor %}
-      </dl>
+      <p class="results">{% for r in p.results %}{{ r.value }} {{ r.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
       {% endif %}
+      {% if p.points %}
       <ul>
         {% for pt in p.points %}
         <li>{{ pt }}</li>
         {% endfor %}
       </ul>
-      <p class="meta">{{ p.stack | join(', ') }}</p>
-      <p class="buttons">{{ link_buttons(p.links) }}</p>
-      {% if p.images %}
-      <div class="gallery" data-gallery>
-        <div class="slides" style="--ratio: {{ p.images[0].width }} / {{ p.images[0].height }}" tabindex="0" role="group" aria-label="{{ p.title }} images">
-          {% for img in p.images %}
-          <a href="{{ url_for('static', filename=img.file) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"></a>
-          {% endfor %}
-        </div>
-        <p class="gallery-nav">
-          <button type="button" class="btn" data-step="-1">Previous</button>
-          <span class="meta" data-count>1 of {{ p.images | length }}</span>
-          <button type="button" class="btn" data-step="1">Next</button>
-        </p>
-      </div>
       {% endif %}
-    </article>
-    {% endfor %}
-
-    {% for p in other_projects %}
-    <article>
-      <div class="row">
-        <h3>{{ p.title }}</h3>
-        <p class="meta">{{ p.kind }}</p>
+      {% for row in (p.images or []) | batch(2) %}
+      <div class="figures">
+        {% for img in row %}
+        {# Growing by aspect ratio gives every image in a row the same height, uncropped. #}
+        <figure style="flex-grow: {{ (img.width / img.height) | round(4) }}">
+          <a href="{{ url_for('static', filename=img.file) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename=img.file) }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"></a>
+          <figcaption class="meta">{{ img.caption }}</figcaption>
+        </figure>
+        {% endfor %}
       </div>
-      <p>{{ p.summary }}</p>
-      <p class="meta">{{ p.stack | join(', ') }}</p>
-      <p class="buttons">{{ link_buttons(p.links) }}</p>
+      {% endfor %}
+      <p class="meta stack">{{ p.stack | join(', ') }}</p>
+      <p class="links">{{ link_list(p.links) }}</p>
     </article>
     {% endfor %}
   </div>
@@ -184,9 +168,9 @@
 {# ═══════════════ SKILLS ═══════════════ #}
 <section id="skills" class="section">
   <h2>Skills</h2>
-  <dl class="panel skills">
+  <dl class="skills">
     {% for g in skills %}
-    <div><dt>{{ g.group }}</dt><dd>{{ g['items'] | join(', ') }}</dd></div>
+    <dt>{{ g.group }}</dt><dd>{{ g['items'] | join(', ') }}</dd>
     {% endfor %}
   </dl>
 </section>
@@ -194,11 +178,17 @@
 {# ═══════════════ CERTIFICATIONS ═══════════════ #}
 <section id="certifications" class="section">
   <h2>Certifications</h2>
-  <div class="panel">
+  <div class="certs">
     {% for c in certifications %}
+    {% set href = url_for('static', filename=c.image.file) if c.image else c.url %}
     <article>
-      <h3><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">{{ c.title }}</a></h3>
-      <p class="meta">{{ c.issuer }}</p>
+      <div class="row">
+        <h3><a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ c.title }}</a></h3>
+        <p class="meta">{{ c.issuer }}</p>
+      </div>
+      {% if c.image %}
+      <a class="cert-image" href="{{ href }}" target="_blank" rel="noopener"><img src="{{ href }}" alt="{{ c.image.alt }}" width="{{ c.image.width }}" height="{{ c.image.height }}" loading="lazy"></a>
+      {% endif %}
     </article>
     {% endfor %}
   </div>

@@ -36,18 +36,19 @@ PROFILE = {
         "Efficient ML & Quantization",
     ],
     "cv": "Sangam_Parajuli_Academic_CV.pdf",
-    "photo": "images/profile_new.jpg",
+    "photo": "images/profile_web.jpg",
     "photo_caption": "Me at 5000M",
     "last_updated": "December 2026",
     "links": {
-        "github": {"label": "GitHub", "handle": "@Sangameeee", "url": "https://github.com/Sangameeee"},
-        "linkedin": {"label": "LinkedIn", "handle": "/in/sangamparajuli", "url": "https://www.linkedin.com/in/sangamparajuli"},
-        "huggingface": {"label": "Hugging Face", "handle": "gam30", "url": "https://huggingface.co/gam30"},
-        "researchgate": {"label": "ResearchGate", "handle": "Sangam Parajuli", "url": "https://www.researchgate.net/profile/Sangam-Parajuli-2"},
-        "orcid": {"label": "ORCID", "handle": "0009-0009-5429-5522", "url": "https://orcid.org/0009-0009-5429-5522"},
+        "github": {"label": "GitHub", "url": "https://github.com/Sangameeee"},
+        "linkedin": {"label": "LinkedIn", "url": "https://www.linkedin.com/in/sangamparajuli"},
+        "huggingface": {"label": "Hugging Face", "url": "https://huggingface.co/gam30"},
+        "researchgate": {"label": "ResearchGate", "url": "https://www.researchgate.net/profile/Sangam-Parajuli-2"},
+        "orcid": {"label": "ORCID", "url": "https://orcid.org/0009-0009-5429-5522"},
     },
 }
 
+# "summary" is the plain-language version shown on the page; "abstract" opens on click.
 PUBLICATIONS = [
     {
         "key": "parajuli2026efficiency",
@@ -58,10 +59,14 @@ PUBLICATIONS = [
         "number": 1,
         "bibtype": "article",
         "year": None,  # add once the issue is out
-        "area": "Speech Recognition",
         "status": "In press",
         "doi": "10.13140/RG.2.2.33145.63849",
         "doi_label": "Preprint DOI",
+        "summary": (
+            "Most speech recognition for Nepali relies on very large models that need expensive hardware. We trained "
+            "a much smaller one that makes fewer mistakes than Whisper Small and Medium on a standard Nepali test, "
+            "then shrank it to 134 MB so it runs on a normal computer without a graphics card."
+        ),
         "abstract": (
             "Nepali ASR has mostly relied on oversized multilingual models that struggle on everyday "
             "hardware. We fine-tune a compact 129M-parameter IndicConformer hybrid CTC/RNNT model for "
@@ -77,33 +82,19 @@ PUBLICATIONS = [
         ],
     },
     {
-        "key": "katwal2026racing",
-        "title": "Racing Versus Routing for Hiding DRAM Refresh Stalls with Cross-Channel Replicas",
-        "authors": ["Saurav Katwal", "Sangam Parajuli", "Sudin Shrestha", "Bibek Gyawali"],
-        "venue": "Preprint, SSRN",
-        "year": 2026,
-        "area": "Computer Architecture",
-        "doi": "10.2139/ssrn.7537683",
-        "abstract": (
-            "Periodic DRAM refreshes block reads and amplify tail latency, up to 34× at the 99th "
-            "percentile. We compare racing and routing strategies that use cross-channel replicas to "
-            "hide refresh stalls, evaluated in gem5 and Ramulator 2, and propose an adaptive decision "
-            "procedure based on memory-traffic trade-offs."
-        ),
-        "links": [
-            {"label": "Paper", "url": "https://doi.org/10.2139/ssrn.7537683"},
-        ],
-    },
-    {
         "key": "katwal2027marginal",
         "title": "Marginal-Utility Akshara Inventories for Nepali BPE under a Fixed Vocabulary Budget",
         "authors": ["Saurav Katwal", "Bibek Gyawali", "Nutan Gyawali", "Prawesh Poudel", "Sangam Parajuli"],
         "venue": "Proceedings of AICTC-2027 (Springer)",
         "bibtype": "inproceedings",
         "year": 2027,
-        "area": "NLP · Tokenization",
         "status": "In press · Accepted for oral presentation",
         "doi": None,
+        "summary": (
+            "Language models read text in small pieces, and the usual way of cutting up Nepali often breaks syllables "
+            "into meaningless fragments. We found a simple rule for which whole syllables to keep, so 99.91% of them "
+            "stay in one piece without using any more pieces per word."
+        ),
         "abstract": (
             "Byte-level BPE often cuts Nepali syllables (aksharas) into meaningless byte pieces. We give a "
             "simple rule for how many whole aksharas to reserve in a fixed 32k vocabulary: keep one only "
@@ -111,6 +102,32 @@ PUBLICATIONS = [
             "keeps 99.91% of syllables whole (byte-level BPE: 97.40%) at the same tokens per word and "
             "trains faster. Across twelve 100M-parameter language models, its bits per byte on Nepali "
             "showed no significant difference from SentencePiece."
+        ),
+        "links": [],
+    },
+]
+
+# Papers sent to a journal and not accepted yet. Same fields as PUBLICATIONS.
+SUBMISSIONS = [
+    {
+        "key": "katwal2026racing",
+        "title": "Racing Versus Routing for Hiding DRAM Refresh Stalls with Cross-Channel Replicas",
+        "authors": ["Saurav Katwal", "Sangam Parajuli", "Sudin Shrestha", "Bibek Gyawali"],
+        "venue": "Manuscript",
+        "year": 2026,
+        "status": "Submitted to a journal",
+        "doi": None,
+        "summary": (
+            "Computer memory has to pause regularly to refresh itself, and anything that needs data during a pause has "
+            "to wait. We keep copies of the data in different memory channels and compare two ways around the wait: "
+            "asking every copy at once and taking the first answer, or sending the request to a copy that is free. We "
+            "also propose a way to choose between them based on how busy the memory is."
+        ),
+        "abstract": (
+            "Periodic DRAM refreshes block reads and amplify tail latency, up to 34× at the 99th "
+            "percentile. We compare racing and routing strategies that use cross-channel replicas to "
+            "hide refresh stalls, evaluated in gem5 and Ramulator 2, and propose an adaptive decision "
+            "procedure based on memory-traffic trade-offs."
         ),
         "links": [],
     },
@@ -131,7 +148,6 @@ EXPERIENCE = [
             "Take students through data compression, from entropy coding and the discrete cosine transform (DCT) to the JPEG and MPEG standards.",
             "Make interactive, hands-on lab exercises and guide students as they run them in the lab sessions.",
         ],
-        "tags": [],
     },
     {
         "role": "AI Research Intern, Speech Team",
@@ -149,23 +165,25 @@ EXPERIENCE = [
             "Improved ASR models through iterative experiments, error analysis and fine-tuning in all four languages.",
             "Worked with product teams to match speech system capabilities to real-world requirements.",
         ],
-        "tags": ["ASR", "TTS", "Data pipelines", "Multilingual"],
         "document": {"label": "Internship certificate", "file": "images/intern_letter.pdf"},
     },
 ]
 
+# Images are shown uncropped, two per row in this order.
 FEATURED_PROJECTS = [
     {
         "title": "Bilingual Speech-to-Speech Assistant (Nepali & English)",
         "summary": (
-            "A modular conversational pipeline where ASR, language modelling, retrieval, translation and "
-            "TTS are separate components that can be trained and swapped independently."
+            "A voice assistant you can talk to in Nepali or English. It writes down what you said, looks through recent "
+            "Nepali news to find an answer, and says the answer back to you, translating between the two languages when "
+            "needed. Its Nepali speech recognizer was trained for this project and is small enough to run on an "
+            "ordinary computer."
         ),
         "results": [
             {"value": "11.51%", "label": "CER, FLEURS (Nepali)"},
             {"value": "31.40%", "label": "WER, FLEURS (Nepali)"},
             {"value": "0.930", "label": "BERTScore-F1 with RAG"},
-            {"value": "134 MB", "label": "quantized ASR, from 470 MB"},
+            {"value": "134 MB", "label": "quantized ASR, from 470 MB"},
         ],
         "points": [
             "Fine-tuned Conformer ASR for both languages; the Nepali model beats every Whisper variant with fewer parameters.",
@@ -181,13 +199,18 @@ FEATURED_PROJECTS = [
             {"label": "Report", "url": "https://www.researchgate.net/publication/405475700_Dual_Transformer_Pipeline_with_Conformer-Based_Speech_Recognition_for_nepali_language_and_Decoder-Only_Language_Modeling"},
         ],
         "images": [
-            {"file": "images/audio_1.png", "alt": "Speech pipeline interface", "width": 1184, "height": 681},
-            {"file": "images/audio_2.png", "alt": "Speech pipeline results", "width": 824, "height": 474},
+            {"file": "images/audio_1.png", "width": 1184, "height": 681, "alt": "Voice assistant screen with a recording, processing log, transcription and reply", "caption": "A spoken Nepali question and its reply"},
+            {"file": "images/audio_2.png", "width": 824, "height": 474, "alt": "Voice assistant answering a question about recent news, with five sources", "caption": "An answer based on news sources"},
         ],
     },
     {
         "title": "NoveltyAxis",
-        "summary": "AI-powered research novelty assessment and verification platform.",
+        "summary": (
+            "Helps students and researchers check whether an idea is really new before they spend months on it. You "
+            "describe the idea or upload a draft, and it searches published papers for the closest existing work. You "
+            "get a report on what has already been done, where the gaps are and what to fix, and it checks that your "
+            "references are real."
+        ),
         "results": [],
         "points": [
             "Assesses hypothesis novelty, identifies prior art and uncovers research gaps by retrieving literature from arXiv, OpenAlex, Semantic Scholar and Crossref, citing verbatim paper excerpts.",
@@ -203,8 +226,9 @@ FEATURED_PROJECTS = [
     {
         "title": "Graphical Content Recognition with Editable Charts",
         "summary": (
-            "Turns static PDFs and images into editable documents while keeping the original layout: "
-            "text, tables, bar charts and pie charts are detected and rebuilt as editable elements."
+            "Once a chart or table is saved in a PDF or image, you can no longer edit it. This tool finds the text, "
+            "tables, bar charts and pie charts on a page and rebuilds each one so you can change it again, while "
+            "keeping the page laid out as it was."
         ),
         "results": [],
         "points": [
@@ -217,10 +241,10 @@ FEATURED_PROJECTS = [
             {"label": "Code", "url": "https://github.com/Sangameeee/Graphical-Content-Recognition-with-Editable-Charts-and-Layout-Retention"},
         ],
         "images": [
-            {"file": "images/ML/1.png", "alt": "Layout detection example 1", "width": 1236, "height": 864},
-            {"file": "images/ML/2.png", "alt": "Layout detection example 2", "width": 961, "height": 452},
-            {"file": "images/ML/3.png", "alt": "Layout detection example 3", "width": 947, "height": 380},
-            {"file": "images/ML/4.png", "alt": "Layout detection example 4", "width": 491, "height": 722},
+            {"file": "images/ML/1.png", "width": 1236, "height": 864, "alt": "A page next to the same page with its text, table, bar chart and pie chart outlined", "caption": "Original page, and the parts the model found"},
+            {"file": "images/ML/4.png", "width": 491, "height": 722, "alt": "A page rebuilt with editable text, charts and table", "caption": "A rebuilt page"},
+            {"file": "images/ML/2.png", "width": 961, "height": 452, "alt": "A bar chart next to its rebuilt version", "caption": "Bar chart, before and after"},
+            {"file": "images/ML/3.png", "width": 947, "height": 380, "alt": "A pie chart next to its rebuilt version", "caption": "Pie chart, before and after"},
         ],
     },
 ]
@@ -228,8 +252,11 @@ FEATURED_PROJECTS = [
 OTHER_PROJECTS = [
     {
         "title": "CMMS",
-        "kind": "Desktop app",
-        "summary": "Class Marking and Management System: a spreadsheet-style app for entering, calculating and saving marks as CSV.",
+        "summary": (
+            "Class Marking and Management System, a small desktop app for recording students' marks. You type marks into "
+            "a spreadsheet-style table, the app does the calculations, and everything is saved to a CSV file you can "
+            "open again later."
+        ),
         "stack": ["C++", "Qt"],
         "links": [
             {"label": "Code", "url": "https://github.com/Sangameeee/cmmsMini"},
@@ -247,6 +274,11 @@ EDUCATION = [
 ]
 
 CERTIFICATIONS = [
+    {
+        "title": "Top 5 Teams, Frogtoberfest 2026",
+        "issuer": "Leapfrog · Hackathon",
+        "image": {"file": "images/frogtoberfest_2026.jpg", "alt": "Certificate of Achievement presented to Sangam Parajuli for being selected among the Top 5 Teams at Frogtoberfest 2026", "width": 1600, "height": 1143},
+    },
     {
         "title": "Introduction to TensorFlow for AI, Machine Learning, and Deep Learning",
         "issuer": "DeepLearning.AI · Coursera",
